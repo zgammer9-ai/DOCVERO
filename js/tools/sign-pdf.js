@@ -185,7 +185,7 @@ export function initSignPdf(containerEl) {
     createDropzone({
       containerEl: containerEl.querySelector('#pdf-dropzone-area'),
       accept: 'application/pdf',
-      maxSizeBytes: 50 * 1024 * 1024,
+      maxSizeBytes: 120 * 1024 * 1024,
       title: 'Drop your PDF document here',
       subtitle: 'The document you want to sign',
       formatPills: ['Sign Any Page', 'Draw or Upload', 'Zero Uploads'],

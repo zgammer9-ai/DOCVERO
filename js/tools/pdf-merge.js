@@ -56,7 +56,7 @@ export function initPdfMerge(containerEl) {
     createDropzone({
       containerEl: dropzoneArea,
       accept: 'application/pdf',
-      maxSizeBytes: 50 * 1024 * 1024,
+      maxSizeBytes: 120 * 1024 * 1024,
       multiple: true,
       title: 'Drop your PDF files here to merge',
       subtitle: 'Upload 2 or more PDF documents',
@@ -69,8 +69,8 @@ export function initPdfMerge(containerEl) {
 
   async function handleIncomingPdfs(files) {
     files = files.filter(file => {
-      if (file.size > 50 * 1024 * 1024) {
-        Toast.error(`"${file.name}" is too large (${formatBytes(file.size)}). Maximum allowed size is 50 MB. Please choose a smaller file.`);
+      if (file.size > 120 * 1024 * 1024) {
+        Toast.error(`"${file.name}" is too large (${formatBytes(file.size)}). Maximum allowed size is 120 MB. Please choose a smaller file.`);
         return false;
       }
       return true;

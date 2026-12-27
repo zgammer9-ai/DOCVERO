@@ -65,7 +65,7 @@ export function initPdfCompressor(containerEl) {
     createDropzone({
       containerEl: containerEl.querySelector('#dropzone-area'),
       accept: 'application/pdf',
-      maxSizeBytes: 50 * 1024 * 1024,
+      maxSizeBytes: 120 * 1024 * 1024,
       title: 'Drop your PDF document here',
       subtitle: 'Compress to under 100 KB, 200 KB or 500 KB for form uploads',
       formatPills: ['Under 100 KB', 'Under 200 KB', 'Under 500 KB', 'Zero Uploads'],

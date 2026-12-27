@@ -57,9 +57,9 @@ export function initPdfToJpg(containerEl) {
     createDropzone({
       containerEl: dropzoneArea,
       accept: 'application/pdf',
-      maxSizeBytes: 50 * 1024 * 1024,
+      maxSizeBytes: 120 * 1024 * 1024,
       title: 'Drop your PDF document here',
-      subtitle: 'Supports PDFs of any page count up to 50 MB',
+      subtitle: 'Supports PDFs of any page count up to 120 MB',
       formatPills: ['PDF to JPG', 'PDF to PNG', 'Batch ZIP Download'],
       onFilesSelected: (file) => {
         handlePdfSelected(file);

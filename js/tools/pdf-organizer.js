@@ -58,7 +58,7 @@ export function initPdfOrganizer(containerEl) {
     createDropzone({
       containerEl: dropzoneArea,
       accept: 'application/pdf',
-      maxSizeBytes: 50 * 1024 * 1024,
+      maxSizeBytes: 120 * 1024 * 1024,
       title: 'Drop your PDF here to organize pages',
       subtitle: 'Rotate, extract, or delete pages with live preview',
       formatPills: ['Rotate 90°', 'Extract Pages', 'Delete Pages'],
