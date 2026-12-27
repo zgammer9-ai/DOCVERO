@@ -31,7 +31,7 @@ const ROUTES = {
     render: renderHomepage
   },
   '/popular-tools': {
-    title: 'Popular Tools — DOCVERO',
+    title: 'Popular Free Online Tools | DOCVERO',
     render: (c) => {
       renderHomepage(c);
       setTimeout(() => {
@@ -41,91 +41,91 @@ const ROUTES = {
     }
   },
   '/image-tools': {
-    title: 'Image Tools — DOCVERO',
+    title: 'Image Tools Free Online — Compress, Resize, Convert | DOCVERO',
     render: (c) => renderCategoryView(c, 'Image Tools')
   },
   '/pdf-tools': {
-    title: 'PDF Tools — DOCVERO',
+    title: 'PDF Tools Free Online — Merge, Compress, Convert | DOCVERO',
     render: (c) => renderCategoryView(c, 'PDF Tools')
   },
   '/form-tools': {
-    title: 'For Forms & Applications — DOCVERO',
+    title: 'For Forms — Photo, Signature & PDF Tools Free | DOCVERO',
     render: (c) => renderCategoryView(c, 'For Forms & Applications')
   },
   '/business-tools': {
-    title: 'Business & Office Tools — DOCVERO',
+    title: 'Business & Office Tools Free Online | DOCVERO',
     render: (c) => renderCategoryView(c, 'Business & Office Tools')
   },
   '/compress-image': {
-    title: 'Image Compressor — Reduce KB Size Privately | DOCVERO',
+    title: 'Image Compressor — Compress Image to 50 KB Free Online | DOCVERO',
     render: (c) => initImageCompressor(c)
   },
   '/resize-image': {
-    title: 'Image Resizer — Exact Dimensions & Pixels | DOCVERO',
+    title: 'Image Resizer — Resize Photo Online Free | DOCVERO',
     render: (c) => initImageResizer(c)
   },
   '/convert-image': {
-    title: 'Image Format Converter — JPG, PNG, WebP | DOCVERO',
+    title: 'Image Converter — JPG PNG WebP Free Online | DOCVERO',
     render: (c) => initImageConverter(c)
   },
   '/jpg-to-pdf': {
-    title: 'JPG to PDF — Combine Photos into A4 PDF | DOCVERO',
+    title: 'JPG to PDF — Convert Photos to PDF Free Online | DOCVERO',
     render: (c) => initJpgToPdf(c)
   },
   '/pdf-to-jpg': {
-    title: 'PDF to JPG & PNG — Extract High-Res Pages | DOCVERO',
+    title: 'PDF to JPG — Convert PDF Pages to Images Free | DOCVERO',
     render: (c) => initPdfToJpg(c)
   },
   '/pdf-merge': {
-    title: 'PDF Merge — Combine Multiple PDFs | DOCVERO',
+    title: 'PDF Merge — Combine PDF Files Free Online | DOCVERO',
     render: (c) => initPdfMerge(c)
   },
   '/pdf-organizer': {
-    title: 'PDF Split & Rotate — Organize PDF Pages | DOCVERO',
+    title: 'PDF Split & Rotate — Organize PDF Pages Free | DOCVERO',
     render: (c) => initPdfOrganizer(c)
   },
   '/pdf-compress': {
-    title: 'PDF Compressor — Reduce PDF Size for Forms | DOCVERO',
+    title: 'PDF Compressor — Compress PDF Under 100 KB Free | DOCVERO',
     render: (c) => initPdfCompressor(c)
   },
   '/white-background': {
-    title: 'White Background Maker — Make Photo Background White Free | DOCVERO',
+    title: 'White Background Maker — Photo Background White Free | DOCVERO',
     render: (c) => initWhiteBackground(c)
   },
   '/everyday-tools': {
-    title: 'Everyday Tools — DOCVERO',
+    title: 'Everyday Tools Free Online | DOCVERO',
     render: (c) => renderCategoryView(c, 'Everyday Tools')
   },
   '/qr-code-maker': {
-    title: 'QR Code Maker — Free QR for Link, WhatsApp, UPI & WiFi | DOCVERO',
+    title: 'QR Code Maker — Create QR Code Free Online | DOCVERO',
     render: (c) => initQrCodeMaker(c)
   },
   '/image-to-text': {
-    title: 'Image to Text — Extract Text from Photo Free (OCR) | DOCVERO',
+    title: 'Image to Text — Extract Text from Photo Free | DOCVERO',
     render: (c) => initImageToText(c)
   },
   '/sign-pdf': {
-    title: 'Sign PDF Online Free — Add Signature to PDF | DOCVERO',
+    title: 'Sign PDF — Add Signature to PDF Free Online | DOCVERO',
     render: (c) => initSignPdf(c)
   },
   '/photo-name-date': {
-    title: 'Photo Name & Date Editor — Add Name and Date on Photo | DOCVERO',
+    title: 'Photo Name & Date Editor — Add Name on Photo Free | DOCVERO',
     render: (c) => initPhotoNameDate(c)
   },
   '/invoice-maker': {
-    title: 'Invoice Maker — Create GST Bill & Invoice PDF Free | DOCVERO',
+    title: 'Invoice Maker — Create GST Invoice PDF Free | DOCVERO',
     render: (c) => initInvoiceMaker(c)
   },
   '/emi-calculator': {
-    title: 'EMI Calculator — Home, Car & Personal Loan EMI | DOCVERO',
+    title: 'EMI Calculator — Loan EMI Calculator Free Online | DOCVERO',
     render: (c) => initEmiCalculator(c)
   },
   '/all-tools': {
-    title: 'All Tools — DOCVERO',
+    title: 'All Free Online Tools — Image, PDF & More | DOCVERO',
     render: (c) => renderAllToolsView(c)
   },
   '/form-resizer': {
-    title: 'Passport Photo & Signature Resizer for Online Forms | DOCVERO',
+    title: 'Passport Photo & Signature Resizer Free Online | DOCVERO',
     render: (c) => initFormPhotoResizer(c, 'passport')
   },
   '/privacy': {
@@ -140,7 +140,7 @@ const ROUTES = {
     title: 'Terms of Service | DOCVERO',
     render: renderTermsPage
   },
-  '/guides': { title: 'Guides — DOCVERO', static: true },
+  '/guides': { title: 'Guides — Photo, Signature & PDF Size Help | DOCVERO', static: true },
   '/ssc-photo-signature-size': { title: 'SSC Photo and Signature Size 2026 — Photo 20-50 KB, Signature 10-20 KB | DOCVERO', static: true },
   '/signature-20kb-kaise-kare': { title: 'Signature 20 KB Kaise Kare — Free Online Signature Resizer | DOCVERO', static: true },
   '/pdf-size-kam-kaise-kare': { title: 'PDF Size Kam Kaise Kare — Compress PDF Under 100 KB Free | DOCVERO', static: true },
