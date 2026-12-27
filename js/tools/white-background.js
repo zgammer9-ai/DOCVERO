@@ -11,7 +11,7 @@ import { Toast } from '../ui/toast.js';
 export function initWhiteBackground(containerEl) {
   let originalFile = null;
   let originalImg = null;
-  let strength = 60; // 0 gentle .. 100 strong
+  let strength = 85; // 0 gentle .. 100 strong
   let targetKb = 0; // 0 = original quality, else strict cap
   let currentBlob = null;
   let processTimer = null;
