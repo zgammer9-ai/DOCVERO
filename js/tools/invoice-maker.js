@@ -50,7 +50,7 @@ export function initInvoiceMaker(containerEl) {
         <div class="breadcrumbs">
           <a href="/">Home</a>
           <span class="separator">/</span>
-          <a href="/everyday-tools">Everyday Tools</a>
+          <a href="/business-tools">For Business</a>
           <span class="separator">/</span>
           <span>Invoice Maker</span>
         </div>

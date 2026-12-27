@@ -3,7 +3,7 @@
  * Modern, zero-bloat client-side router with SEO updates and tool initialization.
  */
 
-import { setupSearchPalette, TOOLS_INDEX, searchTools } from './ui/search.js?v=11';
+import { setupSearchPalette, TOOLS_INDEX, searchTools } from './ui/search.js?v=13';
 import { Toast } from './ui/toast.js?v=4';
 import { initTheme } from './ui/theme.js?v=4';
 
@@ -17,12 +17,12 @@ import { initPdfOrganizer } from './tools/pdf-organizer.js?v=4';
 import { initFormPhotoResizer } from './tools/form-photo-resizer.js?v=4';
 import { initPdfCompressor } from './tools/pdf-compressor.js?v=4';
 import { initWhiteBackground } from './tools/white-background.js?v=7';
-import { initQrCodeMaker } from './tools/qr-code-maker.js?v=11';
+import { initQrCodeMaker } from './tools/qr-code-maker.js?v=13';
 import { initImageToText } from './tools/image-to-text.js?v=11';
 import { initSignPdf } from './tools/sign-pdf.js?v=11';
 import { initPhotoNameDate } from './tools/photo-name-date.js?v=11';
 import { initInvoiceMaker } from './tools/invoice-maker.js?v=12';
-import { initEmiCalculator } from './tools/emi-calculator.js?v=11';
+import { initEmiCalculator } from './tools/emi-calculator.js?v=13';
 
 // Route configuration
 const ROUTES = {
@@ -51,6 +51,10 @@ const ROUTES = {
   '/form-tools': {
     title: 'For Forms & Applications — DOCVERO',
     render: (c) => renderCategoryView(c, 'For Forms & Applications')
+  },
+  '/business-tools': {
+    title: 'Business & Office Tools — DOCVERO',
+    render: (c) => renderCategoryView(c, 'Business & Office Tools')
   },
   '/compress-image': {
     title: 'Image Compressor — Reduce KB Size Privately | DOCVERO',
@@ -600,6 +604,20 @@ function renderToolCard({ route, icon, title, desc, badge }) {
 /**
  * All tools view (every tool from the index)
  */
+// Ordered category membership — a tool can appear in several categories.
+const CATEGORY_TOOL_IDS = {
+  'For Forms & Applications': ['form-photo-resizer', 'image-compressor', 'white-background', 'photo-name-date', 'pdf-compressor', 'image-resizer', 'image-converter', 'jpg-to-pdf'],
+  'Business & Office Tools': ['qr-code-maker', 'invoice-maker', 'emi-calculator', 'sign-pdf', 'image-to-text', 'photo-name-date', 'pdf-compressor', 'jpg-to-pdf']
+};
+
+function toolsForCategory(categoryName) {
+  const orderedIds = CATEGORY_TOOL_IDS[categoryName];
+  if (orderedIds) {
+    return orderedIds.map(id => TOOLS_INDEX.find(t => t.id === id)).filter(Boolean);
+  }
+  return TOOLS_INDEX.filter(t => t.category === categoryName || (t.categories || []).includes(categoryName));
+}
+
 function renderAllToolsView(container) {
   container.innerHTML = `
     <div class="container" style="padding-top: var(--space-8); padding-bottom: var(--space-12);">
@@ -630,7 +648,7 @@ function renderAllToolsView(container) {
  * Category views for filtered browsing
  */
 function renderCategoryView(container, categoryName) {
-  const tools = TOOLS_INDEX.filter(t => t.category === categoryName);
+  const tools = toolsForCategory(categoryName);
 
   container.innerHTML = `
     <div class="container" style="padding-top: var(--space-8); padding-bottom: var(--space-12);">

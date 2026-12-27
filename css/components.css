@@ -77,6 +77,8 @@
   display: none;
   align-items: center;
   gap: var(--space-1);
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
 
 .nav-link {
@@ -190,15 +192,18 @@
   cursor: pointer;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .site-nav {
     display: flex;
   }
-  .brand-tag {
-    display: inline;
-  }
   .mobile-nav-toggle {
     display: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .brand-tag {
+    display: inline;
   }
 }
 

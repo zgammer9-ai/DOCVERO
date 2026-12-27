@@ -43,7 +43,7 @@ export function initEmiCalculator(containerEl) {
       <div class="breadcrumbs">
         <a href="/">Home</a>
         <span class="separator">/</span>
-        <a href="/everyday-tools">Everyday Tools</a>
+        <a href="/business-tools">For Business</a>
         <span class="separator">/</span>
         <span>EMI Calculator</span>
       </div>
