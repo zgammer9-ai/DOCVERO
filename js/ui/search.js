@@ -79,7 +79,7 @@ export const TOOLS_INDEX = [
   {
     id: 'white-background',
     title: 'White Background Maker',
-    desc: 'Photo ka background safed karo — make photo or signature background pure white for form uploads.',
+    desc: 'Make photo or signature background pure white for form uploads.',
     category: 'Image Tools',
     tags: ['white background', 'photo background white', 'background changer', 'signature background', 'background safed', 'remove yellow tint'],
     route: '/white-background'

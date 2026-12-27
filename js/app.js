@@ -3,7 +3,7 @@
  * Modern, zero-bloat client-side router with SEO updates and tool initialization.
  */
 
-import { setupSearchPalette, TOOLS_INDEX, searchTools } from './ui/search.js?v=4';
+import { setupSearchPalette, TOOLS_INDEX, searchTools } from './ui/search.js?v=5';
 import { Toast } from './ui/toast.js?v=4';
 import { initTheme } from './ui/theme.js?v=4';
 
@@ -16,7 +16,7 @@ import { initPdfMerge } from './tools/pdf-merge.js?v=4';
 import { initPdfOrganizer } from './tools/pdf-organizer.js?v=4';
 import { initFormPhotoResizer } from './tools/form-photo-resizer.js?v=4';
 import { initPdfCompressor } from './tools/pdf-compressor.js?v=4';
-import { initWhiteBackground } from './tools/white-background.js?v=6';
+import { initWhiteBackground } from './tools/white-background.js?v=7';
 
 // Route configuration
 const ROUTES = {
@@ -79,7 +79,7 @@ const ROUTES = {
     render: (c) => initPdfCompressor(c)
   },
   '/white-background': {
-    title: 'Photo Background White Karo — White Background Maker Free | DOCVERO',
+    title: 'White Background Maker — Make Photo Background White Free | DOCVERO',
     render: (c) => initWhiteBackground(c)
   },
   '/all-tools': {
@@ -194,25 +194,25 @@ function handleRoute() {
 function injectShareRow(container) {
   if (!container || container.querySelector('.share-row')) return;
   const url = window.location.href.split('#')[0];
-  const text = 'Form ke liye photo, signature aur PDF ka size free mein sahi karo — DOCVERO: ' + url;
+  const text = 'Fix photo, signature and PDF size for forms, free — DOCVERO: ' + url;
   const row = document.createElement('div');
   row.className = 'share-row container';
   row.innerHTML = `
-    <span class="share-row-text">Kaam aaya? Dost ko bhejo:</span>
-    <a class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">WhatsApp par bhejo</a>
+    <span class="share-row-text">Found it useful? Share with a friend:</span>
+    <a class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">Share on WhatsApp</a>
     <button type="button" class="btn btn-secondary btn-sm" data-copy-link>Copy Link</button>
   `;
   const copyBtn = row.querySelector('[data-copy-link]');
   copyBtn.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(url);
-      Toast.success('Link copy ho gaya!');
+      Toast.success('Link copied!');
     } catch (e) {
       const ta = document.createElement('textarea');
       ta.value = url;
       document.body.appendChild(ta);
       ta.select();
-      try { document.execCommand('copy'); Toast.success('Link copy ho gaya!'); }
+      try { document.execCommand('copy'); Toast.success('Link copied!'); }
       catch (err) { Toast.info(url); }
       ta.remove();
     }
@@ -364,7 +364,7 @@ function renderHomepage(container) {
             route: '/white-background',
             icon: `<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="12" cy="10" r="3"></circle><path d="M5 21v-1a7 7 0 0 1 14 0v1"></path>`,
             title: 'White Background Maker',
-            desc: 'Photo ka background safed karo — form photo aur signature scan ki peeli background pure white banao.',
+            desc: 'Make photo and signature backgrounds pure white — removes yellow tint and shadows for form uploads.',
             badge: 'Photo Background White'
           })}
         </div>

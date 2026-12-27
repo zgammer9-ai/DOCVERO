@@ -1,8 +1,7 @@
 /**
  * DOCVERO White Background Maker
- * Photo ka background safed karo — form photos, signature scans aur
- * documents ke liye. Light/plain background ko pure white banata hai,
- * shadows aur yellow tint hatata hai. 100% client-side.
+ * Make photo backgrounds pure white for form photos, signature scans
+ * and documents. Removes shadows and yellow tint. 100% client-side.
  */
 
 import { formatBytes, createDropzone } from '../ui/dropzone.js';
@@ -32,7 +31,7 @@ export function initWhiteBackground(containerEl) {
           White Background Maker
           <span class="badge badge-local">Processed locally in browser</span>
         </h1>
-        <p class="tool-subheading">Photo ka background safed karo — form photo, signature scan ya document ki peeli/shadow wali background ko pure white banao, free mein. Best for light or plain backgrounds; complex backgrounds may not fully clean.</p>
+        <p class="tool-subheading">Make your photo background pure white — remove yellow tint and shadows from form photos, signature scans and documents, free. Works best on light or plain backgrounds; complex backgrounds may not fully clean.</p>
       </div>
     `;
   }
@@ -44,19 +43,19 @@ export function initWhiteBackground(containerEl) {
       <div id="dropzone-area"></div>
 
       <div class="tool-guide-section">
-        <h2 class="tool-guide-title">Kab kaam aayega ye tool?</h2>
+        <h2 class="tool-guide-title">When should you use this tool?</h2>
         <div class="guide-faq-grid">
           <div class="faq-item">
-            <div class="faq-q">Form photo ka background white kaise kare?</div>
-            <div class="faq-a">Photo upload karo, strength slider badhao jab tak background safed na ho jaye, phir download karo. Halki/plain background par sabse acha result milta hai.</div>
+            <div class="faq-q">How do I make my form photo background white?</div>
+            <div class="faq-a">Upload your photo, increase the whitening strength until the background turns white, then download. Light, plain backgrounds give the best result.</div>
           </div>
           <div class="faq-item">
-            <div class="faq-q">Signature scan peela pad gaya hai, saaf hoga?</div>
-            <div class="faq-a">Haan. Zyada strength par kagaz pure white ho jata hai aur syahi (ink) gehri ho jati hai — phone se liye signature photo ke liye perfect.</div>
+            <div class="faq-q">My signature scan looks yellow. Can this fix it?</div>
+            <div class="faq-a">Yes. At higher strength the paper turns pure white and the ink becomes darker — ideal for signature photos taken with a phone.</div>
           </div>
           <div class="faq-item">
-            <div class="faq-q">Kya meri photo server par upload hoti hai?</div>
-            <div class="faq-a">Bilkul nahi. Sab kuch aapke browser mein hota hai, photo device se bahar nahi jati.</div>
+            <div class="faq-q">Is my photo uploaded to a server?</div>
+            <div class="faq-a">No. Everything runs in your browser, and your photo never leaves your device.</div>
           </div>
         </div>
       </div>
@@ -66,8 +65,8 @@ export function initWhiteBackground(containerEl) {
       containerEl: containerEl.querySelector('#dropzone-area'),
       accept: 'image/*',
       title: 'Drop your photo here',
-      subtitle: 'Background safed karo — form photo, signature ya document',
-      formatPills: ['White Background', 'Signature Saaf Karo', 'Zero Uploads'],
+      subtitle: 'Form photo, signature or document',
+      formatPills: ['White Background', 'Clean Signature Scans', 'Zero Uploads'],
       onFilesSelected: (file) => handleFileSelected(Array.isArray(file) ? file[0] : file)
     });
   }
@@ -122,15 +121,15 @@ export function initWhiteBackground(containerEl) {
         <div class="controls-grid">
           <div class="form-group">
             <label class="form-label" for="slider-strength">
-              <span>Background Safed Karne ki Taakat</span>
+              <span>Whitening Strength</span>
               <span class="form-hint" id="label-strength">${strengthLabel()}</span>
             </label>
             <div class="slider-group">
-              <span style="font-size: var(--text-sm); color: var(--text-muted);">Halka</span>
+              <span style="font-size: var(--text-sm); color: var(--text-muted);">Light</span>
               <input type="range" id="slider-strength" class="slider-input" min="0" max="100" value="${strength}" step="1" />
-              <span style="font-size: var(--text-sm); color: var(--text-muted);">Zyada</span>
+              <span style="font-size: var(--text-sm); color: var(--text-muted);">Strong</span>
             </div>
-            <p style="font-size: var(--text-sm); color: var(--text-muted); margin-top: 6px;">Signature/document ke liye zyada, chehre wali photo ke liye halka rakho.</p>
+            <p style="font-size: var(--text-sm); color: var(--text-muted); margin-top: 6px;">Use strong for signatures and documents, light for portrait photos.</p>
           </div>
 
           <div class="form-group">
@@ -148,11 +147,11 @@ export function initWhiteBackground(containerEl) {
 
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); margin: var(--space-5) 0;">
           <div>
-            <div style="font-size: var(--text-sm); font-weight: 600; margin-bottom: 6px;">Pehle (Before)</div>
+            <div style="font-size: var(--text-sm); font-weight: 600; margin-bottom: 6px;">Before</div>
             <canvas id="canvas-before" style="width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-md, 8px); background: #fff;"></canvas>
           </div>
           <div>
-            <div style="font-size: var(--text-sm); font-weight: 600; margin-bottom: 6px;">Baad mein (After — White Background)</div>
+            <div style="font-size: var(--text-sm); font-weight: 600; margin-bottom: 6px;">After (White Background)</div>
             <canvas id="canvas-after" style="width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-md, 8px); background: #fff;"></canvas>
           </div>
         </div>
@@ -212,9 +211,9 @@ export function initWhiteBackground(containerEl) {
   }
 
   function strengthLabel() {
-    if (strength < 35) return 'Halka (photo ke liye)';
+    if (strength < 35) return 'Light (for photos)';
     if (strength < 75) return 'Medium';
-    return 'Zyada (signature/document ke liye)';
+    return 'Strong (for signatures & documents)';
   }
 
   async function processImage() {
