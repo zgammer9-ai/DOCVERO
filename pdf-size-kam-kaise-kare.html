@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Primary Meta Tags -->
+  <title>PDF Size Kam Kaise Kare — Compress PDF Under 100 KB Free | DOCVERO</title>
+  <meta name="title" content="PDF Size Kam Kaise Kare — Compress PDF Under 100 KB Free | DOCVERO" />
+  <meta name="description" content="PDF ka size kam kaise kare? Form ke liye PDF ko 100 KB, 200 KB ya 500 KB se kam free mein karo. Certificate, marksheet scan compress karo bina upload kiye." />
+  <meta name="keywords" content="image compressor, reduce photo to 50 kb, signature resizer, 20 kb signature, jpg to pdf, pdf to jpg, pdf merge, passport photo 3.5x4.5, client side file tool" />
+  <meta name="author" content="DOCVERO" />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PDF Size Kam Kaise Kare — Compress PDF Under 100 KB Free | DOCVERO" />
+  <meta property="og:description" content="PDF ka size kam kaise kare? Form ke liye PDF ko 100 KB, 200 KB ya 500 KB se kam free mein karo. Certificate, marksheet scan compress karo bina upload kiye." />
+  <meta property="og:site_name" content="DOCVERO" />
+  
+  <!-- Favicon (Official DOCVERO Logo) -->
+  <link rel="icon" type="image/svg+xml" href="/assets/logo-icon.svg" />
+  <link rel="alternate icon" href="/assets/logo.png" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="/css/variables.css?v=6" />
+  <link rel="stylesheet" href="/css/base.css?v=6" />
+  <link rel="stylesheet" href="/css/components.css?v=6" />
+  <link rel="stylesheet" href="/css/tools.css?v=6" />
+
+  <!-- Vendor Libraries (Local with automatic fallback) -->
+  <script src="/js/vendor/pdf-lib.min.js"></script>
+  <script>
+    if (typeof window.PDFLib === 'undefined') {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"><\/script>');
+    }
+  </script>
+
+  <script src="/js/vendor/pdf.min.js"></script>
+  <script>
+    if (typeof window.pdfjsLib === 'undefined') {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"><\/script>');
+    }
+  </script>
+
+  <script src="/js/vendor/jszip.min.js"></script>
+  <script>
+    if (typeof window.JSZip === 'undefined') {
+      document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"><\/script>');
+    }
+  </script>
+
+  <!-- Prevent theme flicker on load -->
+  <script>
+    (function() {
+      try {
+        const stored = localStorage.getItem('docvero-theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (stored === 'dark' || (!stored && prefersDark)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="canonical" href="https://docvero-lake.vercel.app/pdf-size-kam-kaise-kare" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "PDF ko 100 KB se kam kaise kare?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "DOCVERO PDF Compressor mein PDF upload karke 'Under 100 KB' target chuno aur Compress dabao. Zyada page wali PDF mein 100 KB mushkil ho sakta hai — tab 200 KB try karo ya faltu page hata do."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will compressing reduce PDF quality?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Some quality reduction is normal, especially at 100 KB. Text on scanned certificates stays readable at 200-500 KB in most cases. Always open the result once before uploading to a form."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Marksheet ki PDF form mein upload nahi ho rahi, kya karu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Pehle form ki size limit dekho (aksar 100-500 KB hoti hai), phir usi target par PDF compress karo. Agar PDF mein extra blank page hain to PDF Split tool se hata do, size aur kam ho jayega."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is my document uploaded to a server?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. DOCVERO compresses the PDF entirely inside your browser. Your certificate or marksheet never leaves your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "PDF mein photo hai, pehle photo chhota karu ya PDF?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Seedha PDF compress karna asaan hai. Agar PDF phir bhi bada rahe to photo ko pehle Image Compressor se 50-100 KB karke JPG to PDF se nayi PDF banao."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <!-- Header / Nav -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div style="display: flex; align-items: center; gap: var(--space-4);">
+        <a href="/" class="brand-link" aria-label="DOCVERO Homepage">
+          <img src="/assets/logo-icon.svg" alt="DOCVERO" class="brand-logo-img" />
+          <span class="brand-wordmark">DOC<span class="brand-accent">VERO</span></span>
+          <span class="brand-tag">Your everyday file toolkit.</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary Navigation">
+          <a href="/" class="nav-link active">Home</a>
+          <a href="/popular-tools" class="nav-link">Popular</a>
+          <a href="/image-tools" class="nav-link">Image Tools</a>
+          <a href="/pdf-tools" class="nav-link">PDF Tools</a>
+          <a href="/form-tools" class="nav-link">For Forms</a>
+          <a href="/privacy" class="nav-link">Privacy</a>
+        </nav>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="search-trigger-btn" data-open-search aria-label="Search tools (Ctrl+K)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span style="display: inline-block; font-size: 13px;">Search</span>
+          <kbd style="font-size: 10px; margin-left: 4px;">Ctrl K</kbd>
+        </button>
+
+        <!-- Theme Toggle Button (Light / Dark) -->
+        <button type="button" class="theme-toggle-btn" aria-label="Toggle dark/light mode" title="Toggle dark/light mode">
+          <!-- Sun icon (shown in dark mode to switch to light) -->
+          <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <!-- Moon icon (shown in light mode to switch to dark) -->
+          <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Open navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="/" class="nav-link">Home</a>
+    <a href="/popular-tools" class="nav-link">Popular Tools</a>
+    <a href="/image-tools" class="nav-link">Image Tools</a>
+    <a href="/pdf-tools" class="nav-link">PDF Tools</a>
+    <a href="/form-tools" class="nav-link">For Forms & Applications</a>
+    <a href="/privacy" class="nav-link">Privacy & Security</a>
+    <a href="/about" class="nav-link">About DOCVERO</a>
+    <div style="padding-top: var(--space-3); border-top: 1px solid var(--border); margin-top: var(--space-2); display: flex; align-items: center; justify-content: space-between;">
+      <span style="font-size: var(--text-sm); font-weight: 500; color: var(--text-main);">Appearance</span>
+      <button type="button" class="theme-toggle-btn" aria-label="Toggle dark/light mode">
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Dynamic Application Workspace View -->
+  <main id="app-view">
+    <div class="container guide-page">
+      <div class="breadcrumbs"><a href="/">Home</a><span class="separator">/</span><a href="/guides">Guides</a><span class="separator">/</span><span>PDF Size Kam Kaise Kare — 100 KB Se Kam Free Mein</span></div>
+      <h1 class="tool-main-heading">PDF Size Kam Kaise Kare — 100 KB Se Kam Free Mein</h1>
+      <p class="guide-intro">Form bharte time certificate ya marksheet ki PDF aksar limit se badi hoti hai — koi form 100 KB mangta hai, koi 200 KB, koi 500 KB. Phone scan ki PDF aam taur par 1-5 MB ki ban jati hai. DOCVERO PDF Compressor se PDF ka size ek minute mein limit ke andar aa jata hai, aur file browser se bahar nahi jati.</p>
+      <h2 class="tool-guide-title">Size Chart</h2>
+      <div class="guide-table-wrap"><table class="guide-table">
+            <tr><th>Common limit — small forms</th><td>Under 100 KB</td></tr>
+            <tr><th>Common limit — documents</th><td>Under 200 KB</td></tr>
+            <tr><th>Common limit — detailed PDFs</th><td>Under 500 KB</td></tr>
+            <tr><th>Best for</th><td>Scanned certificates, marksheets, ID proof</td></tr>
+            <tr><th>Privacy</th><td>Processed in browser, zero uploads</td></tr>
+      </table></div>
+      <div class="guide-cta-row">
+          <a class="btn btn-primary btn-lg" href="/pdf-compress">PDF Compress Karo — Free</a>
+          <a class="btn btn-primary btn-lg" href="/jpg-to-pdf">Photo Se PDF Banao</a>
+      </div>
+      <h2 class="tool-guide-title">Step by Step — Kaise Kare</h2>
+      <ol class="guide-steps">
+          <li>Apni PDF taiyaar rakho — agar kagaz scan kar rahe ho to din ki roshni mein seedha scan karo, faltu safed hissa crop kar do, isse size pehle se kam rahega.</li>
+          <li>DOCVERO PDF Compressor kholo aur PDF upload karo. Original size aur page count dikh jayega.</li>
+          <li>Form ki limit ke hisaab se target chuno — Under 100 KB, 200 KB ya 500 KB. Apni limit hai to custom KB bhi daal sakte ho.</li>
+          <li>&#x27;Compress PDF&#x27; dabao. Tool har page ko sahi quality par chhota karke PDF dobara banata hai.</li>
+          <li>Result size limit ke andar dikhe to download karo aur form mein upload karo. Text padhne layak hai ya nahi, ek baar khol kar dekh lo.</li>
+      </ol>
+      <h2 class="tool-guide-title">English Summary: How to Compress a PDF Under 100 KB</h2>
+      <p class="guide-intro">Upload your PDF to the DOCVERO PDF Compressor, pick a target (100 KB, 200 KB, or 500 KB — or enter a custom size), and click Compress. Pages are re-rendered as optimized images inside a new PDF, which works best for scanned documents and certificates. Everything runs in your browser, so your documents are never uploaded to a server. If the result is still above target, the tool gives you the smallest size it could reach — try a higher target or fewer pages.</p>
+      <p class="guide-note">Always check the latest official notification for your exam — size limits can change between recruitments.</p>
+      <div class="tool-guide-section">
+        <h2 class="tool-guide-title">Aksar Poochhe Jaane Wale Sawaal (FAQ)</h2>
+        <div class="guide-faq-grid">
+          <div class="faq-item"><div class="faq-q">PDF ko 100 KB se kam kaise kare?</div><div class="faq-a">DOCVERO PDF Compressor mein PDF upload karke &#x27;Under 100 KB&#x27; target chuno aur Compress dabao. Zyada page wali PDF mein 100 KB mushkil ho sakta hai — tab 200 KB try karo ya faltu page hata do.</div></div>
+          <div class="faq-item"><div class="faq-q">Will compressing reduce PDF quality?</div><div class="faq-a">Some quality reduction is normal, especially at 100 KB. Text on scanned certificates stays readable at 200-500 KB in most cases. Always open the result once before uploading to a form.</div></div>
+          <div class="faq-item"><div class="faq-q">Marksheet ki PDF form mein upload nahi ho rahi, kya karu?</div><div class="faq-a">Pehle form ki size limit dekho (aksar 100-500 KB hoti hai), phir usi target par PDF compress karo. Agar PDF mein extra blank page hain to PDF Split tool se hata do, size aur kam ho jayega.</div></div>
+          <div class="faq-item"><div class="faq-q">Is my document uploaded to a server?</div><div class="faq-a">No. DOCVERO compresses the PDF entirely inside your browser. Your certificate or marksheet never leaves your device.</div></div>
+          <div class="faq-item"><div class="faq-q">PDF mein photo hai, pehle photo chhota karu ya PDF?</div><div class="faq-a">Seedha PDF compress karna asaan hai. Agar PDF phir bhi bada rahe to photo ko pehle Image Compressor se 50-100 KB karke JPG to PDF se nayi PDF banao.</div></div>
+        </div>
+      </div>
+      <div class="guide-links-grid">
+        <div><h2 class="tool-guide-title">Related Guides</h2><ul class="guide-link-list">
+            <li><a href="/ssc-photo-signature-size">SSC Photo and Signature Size</a></li>
+            <li><a href="/signature-20kb-kaise-kare">Signature 20 KB Kaise Kare</a></li>
+            <li><a href="/passport-photo-size">Passport Photo Size in India</a></li>
+        </ul></div>
+        <div><h2 class="tool-guide-title">Related Tools</h2><ul class="guide-link-list">
+            <li><a href="/pdf-compress">PDF Compressor</a></li>
+            <li><a href="/jpg-to-pdf">JPG to PDF</a></li>
+            <li><a href="/pdf-merge">PDF Merge</a></li>
+        </ul></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Command Search Modal -->
+  <div class="search-modal-backdrop" id="search-modal-backdrop" role="dialog" aria-modal="true" aria-label="Search tools">
+    <div class="search-modal-container">
+      <div class="search-input-header">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="search-palette-input" class="search-palette-input" placeholder="Type a task or tool name (e.g. 50 kb, signature, merge)..." />
+      </div>
+      <ul class="search-results-list" id="search-results-list">
+        <!-- Rendered dynamically -->
+      </ul>
+      <div class="search-modal-footer">
+        <span>Press <kbd>ESC</kbd> to close</span>
+        <span>Runs 100% locally</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 8px;">
+            <img src="/assets/logo-icon.svg" alt="DOCVERO" class="brand-logo-img" style="width: 26px; height: 26px;" />
+            <span class="brand-wordmark" style="font-size: 1.3rem;">DOC<span class="brand-accent">VERO</span></span>
+          </div>
+          <p class="footer-brand-desc">
+            Your everyday file toolkit. Simple, fast, and private tools built for students, job applicants, and online document submissions.
+          </p>
+          <div style="margin-top: var(--space-4);">
+            <div class="privacy-pledge-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+              Files never leave your device
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="footer-col-title">Image Tools</div>
+          <ul class="footer-links">
+            <li><a href="/compress-image">Image Compressor</a></li>
+            <li><a href="/resize-image">Image Resizer</a></li>
+            <li><a href="/convert-image">Image Format Converter</a></li>
+            <li><a href="/form-resizer">Passport & Signature Resizer</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">PDF Tools</div>
+          <ul class="footer-links">
+            <li><a href="/jpg-to-pdf">JPG to PDF</a></li>
+            <li><a href="/pdf-to-jpg">PDF to JPG</a></li>
+            <li><a href="/pdf-merge">PDF Merge</a></li>
+            <li><a href="/pdf-organizer">PDF Split & Rotate</a></li>
+            <li><a href="/pdf-compress">PDF Compressor</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-title">About & Trust</div>
+          <ul class="footer-links">
+            <li><a href="/privacy">Privacy Policy</a></li>
+            <li><a href="/about">About DOCVERO</a></li>
+            <li><a href="/terms">Terms of Service</a></li>
+            <li><a href="/form-tools">For Online Forms</a></li>
+            <li><a href="/guides">Guides</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          © 2026 DOCVERO. Designed for everyday reliability.
+        </div>
+        <div>
+          Zero-cost client-side architecture • No server storage
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Main Module -->
+  <script type="module" src="/js/app.js?v=6"></script>
+
+  <!-- Vercel Web Analytics -->
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

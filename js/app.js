@@ -96,7 +96,12 @@ const ROUTES = {
   '/terms': {
     title: 'Terms of Service | DOCVERO',
     render: renderTermsPage
-  }
+  },
+  '/guides': { title: 'Guides — DOCVERO', static: true },
+  '/ssc-photo-signature-size': { title: 'SSC Photo and Signature Size 2026 — Photo 20-50 KB, Signature 10-20 KB | DOCVERO', static: true },
+  '/signature-20kb-kaise-kare': { title: 'Signature 20 KB Kaise Kare — Free Online Signature Resizer | DOCVERO', static: true },
+  '/pdf-size-kam-kaise-kare': { title: 'PDF Size Kam Kaise Kare — Compress PDF Under 100 KB Free | DOCVERO', static: true },
+  '/passport-photo-size': { title: 'Passport Photo Size in India — 3.5 x 4.5 cm, Under 50 KB | DOCVERO', static: true }
 };
 
 
@@ -171,8 +176,42 @@ function handleRoute() {
   let canonical = document.querySelector('link[rel="canonical"]');
   if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
   canonical.href = 'https://docvero-lake.vercel.app' + (cleanHash || '/');
-  appContainer.innerHTML = '';
-  routeConfig.render(appContainer);
+  if (!routeConfig.static) {
+    appContainer.innerHTML = '';
+    routeConfig.render(appContainer);
+  }
+  if (toolRoutes.includes(cleanHash) || cleanHash === '' || cleanHash === '/popular-tools') {
+    injectShareRow(appContainer);
+  }
+}
+
+function injectShareRow(container) {
+  if (!container || container.querySelector('.share-row')) return;
+  const url = window.location.href.split('#')[0];
+  const text = 'Form ke liye photo, signature aur PDF ka size free mein sahi karo — DOCVERO: ' + url;
+  const row = document.createElement('div');
+  row.className = 'share-row container';
+  row.innerHTML = `
+    <span class="share-row-text">Kaam aaya? Dost ko bhejo:</span>
+    <a class="btn btn-secondary btn-sm" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">WhatsApp par bhejo</a>
+    <button type="button" class="btn btn-secondary btn-sm" data-copy-link>Copy Link</button>
+  `;
+  const copyBtn = row.querySelector('[data-copy-link]');
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(url);
+      Toast.success('Link copy ho gaya!');
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); Toast.success('Link copy ho gaya!'); }
+      catch (err) { Toast.info(url); }
+      ta.remove();
+    }
+  });
+  container.appendChild(row);
 }
 
 /**
