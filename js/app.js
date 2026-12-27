@@ -22,7 +22,7 @@ const ROUTES = {
     title: 'DOCVERO — Your Everyday File Toolkit',
     render: renderHomepage
   },
-  '#popular-tools': {
+  '/popular-tools': {
     title: 'Popular Tools — DOCVERO',
     render: (c) => {
       renderHomepage(c);
@@ -32,62 +32,74 @@ const ROUTES = {
       }, 50);
     }
   },
-  '#image-tools': {
+  '/image-tools': {
     title: 'Image Tools — DOCVERO',
     render: (c) => renderCategoryView(c, 'Image Tools')
   },
-  '#pdf-tools': {
+  '/pdf-tools': {
     title: 'PDF Tools — DOCVERO',
     render: (c) => renderCategoryView(c, 'PDF Tools')
   },
-  '#form-tools': {
+  '/form-tools': {
     title: 'For Forms & Applications — DOCVERO',
     render: (c) => renderCategoryView(c, 'For Forms & Applications')
   },
-  '#compress-image': {
+  '/compress-image': {
     title: 'Image Compressor — Reduce KB Size Privately | DOCVERO',
     render: (c) => initImageCompressor(c)
   },
-  '#resize-image': {
+  '/resize-image': {
     title: 'Image Resizer — Exact Dimensions & Pixels | DOCVERO',
     render: (c) => initImageResizer(c)
   },
-  '#convert-image': {
+  '/convert-image': {
     title: 'Image Format Converter — JPG, PNG, WebP | DOCVERO',
     render: (c) => initImageConverter(c)
   },
-  '#jpg-to-pdf': {
+  '/jpg-to-pdf': {
     title: 'JPG to PDF — Combine Photos into A4 PDF | DOCVERO',
     render: (c) => initJpgToPdf(c)
   },
-  '#pdf-to-jpg': {
+  '/pdf-to-jpg': {
     title: 'PDF to JPG & PNG — Extract High-Res Pages | DOCVERO',
     render: (c) => initPdfToJpg(c)
   },
-  '#pdf-merge': {
+  '/pdf-merge': {
     title: 'PDF Merge — Combine Multiple PDFs | DOCVERO',
     render: (c) => initPdfMerge(c)
   },
-  '#pdf-organizer': {
+  '/pdf-organizer': {
     title: 'PDF Split & Rotate — Organize PDF Pages | DOCVERO',
     render: (c) => initPdfOrganizer(c)
   },
-  '#form-resizer': {
+  '/form-resizer': {
     title: 'Passport Photo & Signature Resizer for Online Forms | DOCVERO',
     render: (c) => initFormPhotoResizer(c, 'passport')
   },
-  '#privacy': {
+  '/privacy': {
     title: 'Privacy Policy & Local Processing Guarantee | DOCVERO',
     render: renderPrivacyPage
   },
-  '#about': {
+  '/about': {
     title: 'About DOCVERO — Simple, Zero-Cost Everyday Utilities',
     render: renderAboutPage
   },
-  '#terms': {
+  '/terms': {
     title: 'Terms of Service | DOCVERO',
     render: renderTermsPage
   }
+};
+
+
+const TOOL_ICONS = {
+  'image-compressor': '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline>',
+  'image-resizer': '<path d="M8 3H5a2 2 0 0 0-2 2v3"></path><path d="M16 3h3a2 2 0 0 1 2 2v3"></path><path d="M8 21H5a2 2 0 0 1-2-2v-3"></path><path d="M16 21h3a2 2 0 0 0 2-2v-3"></path>',
+  'image-converter': '<path d="M17 3l4 4-4 4"></path><path d="M3 7h18"></path><path d="M7 21l-4-4 4-4"></path><path d="M21 17H3"></path>',
+  'jpg-to-pdf': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line>',
+  'pdf-to-jpg': '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline>',
+  'pdf-merge': '<path d="M8 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"></path><rect x="4" y="9" width="12" height="12" rx="2"></rect>',
+  'pdf-organizer': '<circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line>',
+  'form-photo-resizer': '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>'
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -124,7 +136,9 @@ function setupNavigation() {
 
 function handleRoute() {
   const hash = window.location.hash || '';
-  const cleanHash = hash.split('?')[0];
+  const legacyHash = hash.split('?')[0];
+  const path = window.location.pathname.replace(/\/$/, '');
+  const cleanHash = path && path !== '/' ? path : (legacyHash ? '/' + legacyHash.slice(1) : '');
   const appContainer = document.getElementById('app-view');
 
   if (!appContainer) return;
@@ -135,13 +149,18 @@ function handleRoute() {
   // Highlight active nav links
   document.querySelectorAll('.site-nav .nav-link, .mobile-drawer .nav-link').forEach(link => {
     const href = link.getAttribute('href');
-    if (href === cleanHash || (cleanHash === '' && href === '#')) {
+    if (href === cleanHash || (cleanHash === '' && href === '/')) {
       link.classList.add('active');
     } else {
       link.classList.remove('active');
     }
   });
 
+  const toolRoutes = ['/compress-image','/resize-image','/convert-image','/jpg-to-pdf','/pdf-to-jpg','/pdf-merge','/pdf-organizer','/form-resizer'];
+  appContainer.className = toolRoutes.includes(cleanHash) ? 'container tool-page' : '';
+  let canonical = document.querySelector('link[rel="canonical"]');
+  if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
+  canonical.href = 'https://docvero-lake.vercel.app' + (cleanHash || '/');
   appContainer.innerHTML = '';
   routeConfig.render(appContainer);
 }
@@ -192,12 +211,12 @@ function renderHomepage(container) {
         <!-- Quick Problem Pills -->
         <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); max-width: 720px; margin: 0 auto var(--space-8);">
           <span style="font-size: var(--text-xs); color: var(--text-muted); align-self: center; margin-right: 4px;">Quick Actions:</span>
-          <a href="#compress-image" class="badge" style="cursor: pointer;">Compress photo</a>
-          <a href="#form-resizer" class="badge badge-blue" style="cursor: pointer;">Signature under 20 KB</a>
-          <a href="#jpg-to-pdf" class="badge" style="cursor: pointer;">JPG to PDF</a>
-          <a href="#pdf-to-jpg" class="badge" style="cursor: pointer;">PDF to JPG</a>
-          <a href="#pdf-merge" class="badge" style="cursor: pointer;">Merge PDFs</a>
-          <a href="#form-resizer" class="badge badge-local" style="cursor: pointer;">Passport Photo (3.5 × 4.5 cm)</a>
+          <a href="/compress-image" class="badge" style="cursor: pointer;">Compress photo</a>
+          <a href="/form-resizer" class="badge badge-blue" style="cursor: pointer;">Signature under 20 KB</a>
+          <a href="/jpg-to-pdf" class="badge" style="cursor: pointer;">JPG to PDF</a>
+          <a href="/pdf-to-jpg" class="badge" style="cursor: pointer;">PDF to JPG</a>
+          <a href="/pdf-merge" class="badge" style="cursor: pointer;">Merge PDFs</a>
+          <a href="/form-resizer" class="badge badge-local" style="cursor: pointer;">Passport Photo (3.5 × 4.5 cm)</a>
         </div>
       </div>
     </section>
@@ -210,12 +229,12 @@ function renderHomepage(container) {
             <h2 style="font-size: var(--text-2xl); font-weight: 700; margin-bottom: var(--space-1);">Popular Tools</h2>
             <p style="font-size: var(--text-sm); color: var(--text-body);">Every tool runs locally on your computer or phone. Fast, reliable, and completely free.</p>
           </div>
-          <a href="#image-tools" style="font-size: var(--text-sm); font-weight: 600;">View all tools →</a>
+          <a href="/image-tools" style="font-size: var(--text-sm); font-weight: 600;">View all tools →</a>
         </div>
 
         <div class="tools-grid">
           ${renderToolCard({
-            route: '#compress-image',
+            route: '/compress-image',
             icon: `<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline>`,
             title: 'Image Compressor',
             desc: 'Reduce image file size with visual quality slider or enter exact target KB (e.g. 50 KB).',
@@ -223,7 +242,7 @@ function renderHomepage(container) {
           })}
 
           ${renderToolCard({
-            route: '#form-resizer',
+            route: '/form-resizer',
             icon: `<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>`,
             title: 'Passport & Signature Resizer',
             desc: 'Passport photo (3.5 × 4.5 cm) and signature (140 × 60 px) presets with strict <20KB / <50KB caps.',
@@ -231,7 +250,7 @@ function renderHomepage(container) {
           })}
 
           ${renderToolCard({
-            route: '#jpg-to-pdf',
+            route: '/jpg-to-pdf',
             icon: `<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline>`,
             title: 'JPG to PDF',
             desc: 'Convert multiple photos or scans into a neat, properly oriented A4 PDF document.',
@@ -239,7 +258,7 @@ function renderHomepage(container) {
           })}
 
           ${renderToolCard({
-            route: '#pdf-to-jpg',
+            route: '/pdf-to-jpg',
             icon: `<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line>`,
             title: 'PDF to JPG',
             desc: 'Extract high-resolution images from every page of your PDF. Download single page or all as ZIP.',
@@ -247,7 +266,7 @@ function renderHomepage(container) {
           })}
 
           ${renderToolCard({
-            route: '#pdf-merge',
+            route: '/pdf-merge',
             icon: `<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="12" y1="18" x2="12" y2="12"></line><line x1="9" y1="15" x2="15" y2="15"></line>`,
             title: 'PDF Merge',
             desc: 'Combine multiple PDF files into one clean document with custom page reordering.',
@@ -255,7 +274,7 @@ function renderHomepage(container) {
           })}
 
           ${renderToolCard({
-            route: '#resize-image',
+            route: '/resize-image',
             icon: `<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><polyline points="21 9 15 3 9 3 3 9"></polyline>`,
             title: 'Image Resizer',
             desc: 'Resize image dimensions by exact pixels, percentage scale, or aspect-ratio locked proportions.',
@@ -263,7 +282,7 @@ function renderHomepage(container) {
           })}
 
           ${renderToolCard({
-            route: '#convert-image',
+            route: '/convert-image',
             icon: `<polyline points="16 3 21 3 21 8"></polyline><line x1="4" y1="20" x2="21" y2="3"></line><polyline points="21 16 21 21 16 21"></polyline><line x1="15" y1="15" x2="21" y2="21"></line><line x1="4" y1="4" x2="9" y2="9"></line>`,
             title: 'Image Format Converter',
             desc: 'Convert JPG to PNG, PNG to JPG, and WebP formats with transparency preservation.',
@@ -271,7 +290,7 @@ function renderHomepage(container) {
           })}
 
           ${renderToolCard({
-            route: '#pdf-organizer',
+            route: '/pdf-organizer',
             icon: `<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M12 18a4 4 0 1 0-4-4"></path>`,
             title: 'PDF Split & Rotate',
             desc: 'Rotate upside-down pages 90°, delete unwanted sheets, or extract specific page ranges.',
@@ -295,7 +314,7 @@ function renderHomepage(container) {
             <span class="problem-tag">Upload Rejected?</span>
             <h3 class="problem-title">Photo too large for portal?</h3>
             <p class="problem-desc">Exam portals (UPSC, SSC, JEE, State PSC) strictly cap uploads at 50 KB or 100 KB. DOCVERO compresses without turning photos into blurry mush.</p>
-            <a href="#compress-image" class="btn btn-secondary btn-sm" style="align-self: flex-start;">Compress photo under 50 KB →</a>
+            <a href="/compress-image" class="btn btn-secondary btn-sm" style="align-self: flex-start;">Compress photo under 50 KB →</a>
           </div>
 
           <!-- Problem 2 -->
@@ -303,7 +322,7 @@ function renderHomepage(container) {
             <span class="problem-tag">Dimension Error?</span>
             <h3 class="problem-title">Signature not the right size?</h3>
             <p class="problem-desc">Forms require strict 140 × 60 px or 2:1 aspect ratio under 20 KB. Whitens paper background, darkens blue/black ink, and locks dimensions.</p>
-            <a href="#form-resizer" class="btn btn-secondary btn-sm" style="align-self: flex-start;">Resize signature →</a>
+            <a href="/form-resizer" class="btn btn-secondary btn-sm" style="align-self: flex-start;">Resize signature →</a>
           </div>
 
           <!-- Problem 3 -->
@@ -311,7 +330,7 @@ function renderHomepage(container) {
             <span class="problem-tag">Multiple Scans?</span>
             <h3 class="problem-title">Combine certificate photos?</h3>
             <p class="problem-desc">Need a single PDF of your degree, marksheets, and caste certificate? Arrange your phone photos and generate a clean A4 PDF.</p>
-            <a href="#jpg-to-pdf" class="btn btn-secondary btn-sm" style="align-self: flex-start;">Convert JPG to PDF →</a>
+            <a href="/jpg-to-pdf" class="btn btn-secondary btn-sm" style="align-self: flex-start;">Convert JPG to PDF →</a>
           </div>
 
           <!-- Problem 4 -->
@@ -319,7 +338,7 @@ function renderHomepage(container) {
             <span class="problem-tag">Format Mismatch?</span>
             <h3 class="problem-title">Need JPG instead of PDF?</h3>
             <p class="problem-desc">Government portals often reject PDF uploads for identity proofs. Extract crystal-clear JPG images from any PDF in one click.</p>
-            <a href="#pdf-to-jpg" class="btn btn-secondary btn-sm" style="align-self: flex-start;">Extract JPG from PDF →</a>
+            <a href="/pdf-to-jpg" class="btn btn-secondary btn-sm" style="align-self: flex-start;">Extract JPG from PDF →</a>
           </div>
         </div>
       </div>
@@ -429,7 +448,7 @@ function renderCategoryView(container, categoryName) {
     <div class="container" style="padding-top: var(--space-8); padding-bottom: var(--space-12);">
       <div class="tool-header-section">
         <div class="breadcrumbs">
-          <a href="#">Home</a>
+          <a href="/">Home</a>
           <span class="separator">/</span>
           <span>${categoryName}</span>
         </div>
@@ -440,7 +459,7 @@ function renderCategoryView(container, categoryName) {
       <div class="tools-grid">
         ${tools.map(tool => renderToolCard({
           route: tool.route,
-          icon: `<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>`,
+          icon: TOOL_ICONS[tool.id] || `<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>`,
           title: tool.title,
           desc: tool.desc,
           badge: 'Local Processing'
@@ -457,7 +476,7 @@ function renderPrivacyPage(container) {
   container.innerHTML = `
     <div class="container-narrow" style="padding-top: var(--space-8); padding-bottom: var(--space-12);">
       <div class="breadcrumbs">
-        <a href="#">Home</a>
+        <a href="/">Home</a>
         <span class="separator">/</span>
         <span>Privacy Policy</span>
       </div>
@@ -504,7 +523,7 @@ function renderAboutPage(container) {
   container.innerHTML = `
     <div class="container-narrow" style="padding-top: var(--space-8); padding-bottom: var(--space-12);">
       <div class="breadcrumbs">
-        <a href="#">Home</a>
+        <a href="/">Home</a>
         <span class="separator">/</span>
         <span>About DOCVERO</span>
       </div>
@@ -543,7 +562,7 @@ function renderTermsPage(container) {
   container.innerHTML = `
     <div class="container-narrow" style="padding-top: var(--space-8); padding-bottom: var(--space-12);">
       <div class="breadcrumbs">
-        <a href="#">Home</a>
+        <a href="/">Home</a>
         <span class="separator">/</span>
         <span>Terms of Service</span>
       </div>

@@ -10,7 +10,7 @@ export const TOOLS_INDEX = [
     desc: 'Reduce image file size with visual quality control or target exact KB limits.',
     category: 'Image Tools',
     tags: ['compress', 'photo', 'reduce size', 'kb', 'mb', 'jpg', 'jpeg', 'png', 'shrink', '50 kb', '100 kb', '20 kb'],
-    route: '#compress-image'
+    route: '/compress-image'
   },
   {
     id: 'image-resizer',
@@ -18,7 +18,7 @@ export const TOOLS_INDEX = [
     desc: 'Change image dimensions by exact pixels, percentage, or aspect ratio.',
     category: 'Image Tools',
     tags: ['resize', 'dimensions', 'width', 'height', 'scale', 'pixels', 'aspect ratio', 'photo'],
-    route: '#resize-image'
+    route: '/resize-image'
   },
   {
     id: 'image-converter',
@@ -26,7 +26,7 @@ export const TOOLS_INDEX = [
     desc: 'Convert JPG to PNG, PNG to JPG, and WebP formats instantly with high fidelity.',
     category: 'Image Tools',
     tags: ['convert', 'jpg to png', 'png to jpg', 'webp', 'format', 'transparency', 'extension'],
-    route: '#convert-image'
+    route: '/convert-image'
   },
   {
     id: 'jpg-to-pdf',
@@ -34,7 +34,7 @@ export const TOOLS_INDEX = [
     desc: 'Combine multiple photos, marksheets, or scans into a clean, properly oriented A4 PDF.',
     category: 'PDF Tools',
     tags: ['jpg to pdf', 'image to pdf', 'png to pdf', 'photos to pdf', 'marksheet', 'certificate', 'a4', 'doc'],
-    route: '#jpg-to-pdf'
+    route: '/jpg-to-pdf'
   },
   {
     id: 'pdf-to-jpg',
@@ -42,7 +42,7 @@ export const TOOLS_INDEX = [
     desc: 'Extract high-resolution images from any PDF document page by page or download as ZIP.',
     category: 'PDF Tools',
     tags: ['pdf to jpg', 'pdf to image', 'pdf to png', 'extract pages', 'render pdf', 'convert pdf'],
-    route: '#pdf-to-jpg'
+    route: '/pdf-to-jpg'
   },
   {
     id: 'pdf-merge',
@@ -50,7 +50,7 @@ export const TOOLS_INDEX = [
     desc: 'Combine multiple PDF files into one clean document with custom page ordering.',
     category: 'PDF Tools',
     tags: ['merge pdf', 'combine pdf', 'join pdf', 'attach', 'multi pdf', 'collate'],
-    route: '#pdf-merge'
+    route: '/pdf-merge'
   },
   {
     id: 'pdf-organizer',
@@ -58,7 +58,7 @@ export const TOOLS_INDEX = [
     desc: 'Rotate upside-down pages, delete unwanted sheets, or extract specific page ranges.',
     category: 'PDF Tools',
     tags: ['split pdf', 'rotate pdf', 'delete pages', 'extract pages', 'reorder', 'turn page'],
-    route: '#pdf-organizer'
+    route: '/pdf-organizer'
   },
   {
     id: 'form-photo-resizer',
@@ -66,7 +66,7 @@ export const TOOLS_INDEX = [
     desc: 'Tailored for Indian & global admission forms (UPSC, SSC, JEE, NEET, Visas). Strict KB limits and dimension presets.',
     category: 'For Forms & Applications',
     tags: ['passport photo', 'signature', 'signature resize', 'upsc', 'ssc', 'jee', 'neet', '20 kb', '50 kb', '3.5 x 4.5', '140x60', 'exam form', 'govt form'],
-    route: '#form-resizer'
+    route: '/form-resizer'
   }
 ];
 

@@ -21,9 +21,9 @@ export function initPdfToJpg(containerEl) {
     containerEl.innerHTML = `
       <div class="tool-header-section">
         <div class="breadcrumbs">
-          <a href="#">Home</a>
+          <a href="/">Home</a>
           <span class="separator">/</span>
-          <a href="#pdf-tools">PDF Tools</a>
+          <a href="/pdf-tools">PDF Tools</a>
           <span class="separator">/</span>
           <span>PDF to JPG</span>
         </div>
@@ -97,9 +97,9 @@ export function initPdfToJpg(containerEl) {
     containerEl.innerHTML = `
       <div class="tool-header-section">
         <div class="breadcrumbs">
-          <a href="#">Home</a>
+          <a href="/">Home</a>
           <span class="separator">/</span>
-          <a href="#pdf-tools">PDF Tools</a>
+          <a href="/pdf-tools">PDF Tools</a>
           <span class="separator">/</span>
           <span>PDF to JPG</span>
         </div>

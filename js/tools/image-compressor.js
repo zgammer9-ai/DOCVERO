@@ -21,9 +21,9 @@ export function initImageCompressor(containerEl) {
     containerEl.innerHTML = `
       <div class="tool-header-section">
         <div class="breadcrumbs">
-          <a href="#">Home</a>
+          <a href="/">Home</a>
           <span class="separator">/</span>
-          <a href="#image-tools">Image Tools</a>
+          <a href="/image-tools">Image Tools</a>
           <span class="separator">/</span>
           <span>Image Compressor</span>
         </div>
@@ -98,9 +98,9 @@ export function initImageCompressor(containerEl) {
     containerEl.innerHTML = `
       <div class="tool-header-section">
         <div class="breadcrumbs">
-          <a href="#">Home</a>
+          <a href="/">Home</a>
           <span class="separator">/</span>
-          <a href="#image-tools">Image Tools</a>
+          <a href="/image-tools">Image Tools</a>
           <span class="separator">/</span>
           <span>Image Compressor</span>
         </div>

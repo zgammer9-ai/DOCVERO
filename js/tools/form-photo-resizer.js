@@ -36,9 +36,9 @@ export function initFormPhotoResizer(containerEl, initialPreset = 'passport') {
     containerEl.innerHTML = `
       <div class="tool-header-section">
         <div class="breadcrumbs">
-          <a href="#">Home</a>
+          <a href="/">Home</a>
           <span class="separator">/</span>
-          <a href="#form-tools">For Forms</a>
+          <a href="/form-tools">For Forms</a>
           <span class="separator">/</span>
           <span>Passport Photo & Signature Resizer</span>
         </div>
@@ -125,9 +125,9 @@ export function initFormPhotoResizer(containerEl, initialPreset = 'passport') {
     containerEl.innerHTML = `
       <div class="tool-header-section">
         <div class="breadcrumbs">
-          <a href="#">Home</a>
+          <a href="/">Home</a>
           <span class="separator">/</span>
-          <a href="#form-tools">For Forms</a>
+          <a href="/form-tools">For Forms</a>
           <span class="separator">/</span>
           <span>Form Photo & Signature</span>
         </div>

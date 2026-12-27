@@ -398,3 +398,8 @@
   color: var(--text-body);
   line-height: var(--leading-normal);
 }
+
+/* Tool pages: centred container like homepage (layout fix) */
+main.tool-page {
+  padding-bottom: var(--space-12);
+}
