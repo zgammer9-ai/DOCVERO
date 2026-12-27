@@ -16,6 +16,7 @@ import { initPdfMerge } from './tools/pdf-merge.js?v=4';
 import { initPdfOrganizer } from './tools/pdf-organizer.js?v=4';
 import { initFormPhotoResizer } from './tools/form-photo-resizer.js?v=4';
 import { initPdfCompressor } from './tools/pdf-compressor.js?v=4';
+import { initWhiteBackground } from './tools/white-background.js?v=4';
 
 // Route configuration
 const ROUTES = {
@@ -77,6 +78,10 @@ const ROUTES = {
     title: 'PDF Compressor — Reduce PDF Size for Forms | DOCVERO',
     render: (c) => initPdfCompressor(c)
   },
+  '/white-background': {
+    title: 'Photo Background White Karo — White Background Maker Free | DOCVERO',
+    render: (c) => initWhiteBackground(c)
+  },
   '/all-tools': {
     title: 'All Tools — DOCVERO',
     render: (c) => renderAllToolsView(c)
@@ -114,7 +119,8 @@ const TOOL_ICONS = {
   'pdf-merge': '<path d="M8 7V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-2"></path><rect x="4" y="9" width="12" height="12" rx="2"></rect>',
   'pdf-organizer': '<circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line>',
   'form-photo-resizer': '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>',
-  'pdf-compressor': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M9 15l3 3 3-3"></path><path d="M12 12v6"></path>'
+  'pdf-compressor': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M9 15l3 3 3-3"></path><path d="M12 12v6"></path>',
+  'white-background': '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="12" cy="10" r="3"></circle><path d="M5 21v-1a7 7 0 0 1 14 0v1"></path>'
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -171,7 +177,7 @@ function handleRoute() {
     }
   });
 
-  const toolRoutes = ['/compress-image','/resize-image','/convert-image','/jpg-to-pdf','/pdf-to-jpg','/pdf-merge','/pdf-organizer','/form-resizer','/pdf-compress'];
+  const toolRoutes = ['/compress-image','/resize-image','/convert-image','/jpg-to-pdf','/pdf-to-jpg','/pdf-merge','/pdf-organizer','/form-resizer','/pdf-compress','/white-background'];
   appContainer.className = toolRoutes.includes(cleanHash) ? 'container tool-page' : '';
   let canonical = document.querySelector('link[rel="canonical"]');
   if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
@@ -352,6 +358,14 @@ function renderHomepage(container) {
             title: 'PDF Compressor',
             desc: 'Reduce PDF size to under 100 KB, 200 KB or 500 KB for exam and job form uploads.',
             badge: 'For Exam Portals'
+          })}
+
+          ${renderToolCard({
+            route: '/white-background',
+            icon: `<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="12" cy="10" r="3"></circle><path d="M5 21v-1a7 7 0 0 1 14 0v1"></path>`,
+            title: 'White Background Maker',
+            desc: 'Photo ka background safed karo — form photo aur signature scan ki peeli background pure white banao.',
+            badge: 'Photo Background White'
           })}
         </div>
       </div>

@@ -75,6 +75,14 @@ export const TOOLS_INDEX = [
     category: 'PDF Tools',
     tags: ['compress pdf', 'reduce pdf size', 'pdf size', '100 kb', '200 kb', '500 kb', 'shrink pdf', 'ssc', 'upsc', 'certificate'],
     route: '/pdf-compress'
+  },
+  {
+    id: 'white-background',
+    title: 'White Background Maker',
+    desc: 'Photo ka background safed karo — make photo or signature background pure white for form uploads.',
+    category: 'Image Tools',
+    tags: ['white background', 'photo background white', 'background changer', 'signature background', 'background safed', 'remove yellow tint'],
+    route: '/white-background'
   }
 ];
 
