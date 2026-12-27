@@ -21,7 +21,7 @@ import { initQrCodeMaker } from './tools/qr-code-maker.js?v=11';
 import { initImageToText } from './tools/image-to-text.js?v=11';
 import { initSignPdf } from './tools/sign-pdf.js?v=11';
 import { initPhotoNameDate } from './tools/photo-name-date.js?v=11';
-import { initInvoiceMaker } from './tools/invoice-maker.js?v=11';
+import { initInvoiceMaker } from './tools/invoice-maker.js?v=12';
 import { initEmiCalculator } from './tools/emi-calculator.js?v=11';
 
 // Route configuration

@@ -416,7 +416,7 @@ export function initInvoiceMaker(containerEl) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = safeNumber ? `invoice-${safeNumber}.pdf` : 'invoice.pdf';
+      a.download = safeNumber ? `docvero-invoice-${safeNumber}.pdf` : 'docvero-invoice.pdf';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
