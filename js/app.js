@@ -3,7 +3,7 @@
  * Modern, zero-bloat client-side router with SEO updates and tool initialization.
  */
 
-import { setupSearchPalette, TOOLS_INDEX, searchTools } from './ui/search.js?v=5';
+import { setupSearchPalette, TOOLS_INDEX, searchTools } from './ui/search.js?v=11';
 import { Toast } from './ui/toast.js?v=4';
 import { initTheme } from './ui/theme.js?v=4';
 
@@ -17,6 +17,12 @@ import { initPdfOrganizer } from './tools/pdf-organizer.js?v=4';
 import { initFormPhotoResizer } from './tools/form-photo-resizer.js?v=4';
 import { initPdfCompressor } from './tools/pdf-compressor.js?v=4';
 import { initWhiteBackground } from './tools/white-background.js?v=7';
+import { initQrCodeMaker } from './tools/qr-code-maker.js?v=11';
+import { initImageToText } from './tools/image-to-text.js?v=11';
+import { initSignPdf } from './tools/sign-pdf.js?v=11';
+import { initPhotoNameDate } from './tools/photo-name-date.js?v=11';
+import { initInvoiceMaker } from './tools/invoice-maker.js?v=11';
+import { initEmiCalculator } from './tools/emi-calculator.js?v=11';
 
 // Route configuration
 const ROUTES = {
@@ -82,6 +88,34 @@ const ROUTES = {
     title: 'White Background Maker — Make Photo Background White Free | DOCVERO',
     render: (c) => initWhiteBackground(c)
   },
+  '/everyday-tools': {
+    title: 'Everyday Tools — DOCVERO',
+    render: (c) => renderCategoryView(c, 'Everyday Tools')
+  },
+  '/qr-code-maker': {
+    title: 'QR Code Maker — Free QR for Link, WhatsApp, UPI & WiFi | DOCVERO',
+    render: (c) => initQrCodeMaker(c)
+  },
+  '/image-to-text': {
+    title: 'Image to Text — Extract Text from Photo Free (OCR) | DOCVERO',
+    render: (c) => initImageToText(c)
+  },
+  '/sign-pdf': {
+    title: 'Sign PDF Online Free — Add Signature to PDF | DOCVERO',
+    render: (c) => initSignPdf(c)
+  },
+  '/photo-name-date': {
+    title: 'Photo Name & Date Editor — Add Name and Date on Photo | DOCVERO',
+    render: (c) => initPhotoNameDate(c)
+  },
+  '/invoice-maker': {
+    title: 'Invoice Maker — Create GST Bill & Invoice PDF Free | DOCVERO',
+    render: (c) => initInvoiceMaker(c)
+  },
+  '/emi-calculator': {
+    title: 'EMI Calculator — Home, Car & Personal Loan EMI | DOCVERO',
+    render: (c) => initEmiCalculator(c)
+  },
   '/all-tools': {
     title: 'All Tools — DOCVERO',
     render: (c) => renderAllToolsView(c)
@@ -120,7 +154,13 @@ const TOOL_ICONS = {
   'pdf-organizer': '<circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line>',
   'form-photo-resizer': '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>',
   'pdf-compressor': '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M9 15l3 3 3-3"></path><path d="M12 12v6"></path>',
-  'white-background': '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="12" cy="10" r="3"></circle><path d="M5 21v-1a7 7 0 0 1 14 0v1"></path>'
+  'white-background': '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="12" cy="10" r="3"></circle><path d="M5 21v-1a7 7 0 0 1 14 0v1"></path>',
+  'qr-code-maker': '<rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"></path>',
+  'image-to-text': '<path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"></path><line x1="7" y1="9" x2="17" y2="9"></line><line x1="7" y1="13" x2="13" y2="13"></line>',
+  'sign-pdf': '<path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>',
+  'photo-name-date': '<rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="12" cy="9" r="2.5"></circle><path d="M7 21v-1a5 5 0 0 1 10 0v1"></path><line x1="3" y1="17" x2="21" y2="17"></line>',
+  'invoice-maker': '<path d="M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22Z"></path><line x1="9" y1="7" x2="15" y2="7"></line><line x1="9" y1="11" x2="15" y2="11"></line><line x1="9" y1="15" x2="13" y2="15"></line>',
+  'emi-calculator': '<rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="11" x2="8.01" y2="11"></line><line x1="12" y1="11" x2="12.01" y2="11"></line><line x1="16" y1="11" x2="16.01" y2="11"></line><line x1="8" y1="15" x2="8.01" y2="15"></line><line x1="12" y1="15" x2="12.01" y2="15"></line><line x1="16" y1="15" x2="16.01" y2="15"></line>'
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -177,7 +217,7 @@ function handleRoute() {
     }
   });
 
-  const toolRoutes = ['/compress-image','/resize-image','/convert-image','/jpg-to-pdf','/pdf-to-jpg','/pdf-merge','/pdf-organizer','/form-resizer','/pdf-compress','/white-background'];
+  const toolRoutes = ['/compress-image','/resize-image','/convert-image','/jpg-to-pdf','/pdf-to-jpg','/pdf-merge','/pdf-organizer','/form-resizer','/pdf-compress','/white-background','/qr-code-maker','/image-to-text','/sign-pdf','/photo-name-date','/invoice-maker','/emi-calculator'];
   appContainer.className = toolRoutes.includes(cleanHash) ? 'container tool-page' : '';
   let canonical = document.querySelector('link[rel="canonical"]');
   if (!canonical) { canonical = document.createElement('link'); canonical.rel = 'canonical'; document.head.appendChild(canonical); }
@@ -287,7 +327,7 @@ function renderHomepage(container) {
           <a href="/all-tools" style="font-size: var(--text-sm); font-weight: 600;">View all tools →</a>
         </div>
 
-        <div class="tools-grid">
+        <div class="tools-grid tools-grid-4">
           ${renderToolCard({
             route: '/compress-image',
             icon: `<rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline>`,
@@ -366,6 +406,54 @@ function renderHomepage(container) {
             title: 'White Background Maker',
             desc: 'Make photo and signature backgrounds pure white — removes yellow tint and shadows for form uploads.',
             badge: 'Photo Background White'
+          })}
+
+          ${renderToolCard({
+            route: '/qr-code-maker',
+            icon: `<rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"></path>`,
+            title: 'QR Code Maker',
+            desc: 'Create QR codes for links, WhatsApp chat, UPI payments and WiFi. Download print-ready PNG.',
+            badge: 'UPI • WhatsApp • WiFi'
+          })}
+
+          ${renderToolCard({
+            route: '/image-to-text',
+            icon: `<path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2"></path><line x1="7" y1="9" x2="17" y2="9"></line><line x1="7" y1="13" x2="13" y2="13"></line>`,
+            title: 'Image to Text (OCR)',
+            desc: 'Extract text from photos and scans in English and Hindi. Copy or download as a text file.',
+            badge: 'English + Hindi OCR'
+          })}
+
+          ${renderToolCard({
+            route: '/sign-pdf',
+            icon: `<path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>`,
+            title: 'Sign PDF',
+            desc: 'Add your signature to a PDF — upload an image or draw it, place it and download.',
+            badge: 'Draw or Upload'
+          })}
+
+          ${renderToolCard({
+            route: '/photo-name-date',
+            icon: `<rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="12" cy="9" r="2.5"></circle><path d="M7 21v-1a5 5 0 0 1 10 0v1"></path><line x1="3" y1="17" x2="21" y2="17"></line>`,
+            title: 'Photo Name & Date',
+            desc: 'Add name and date below your photo in exam-form style. Download under 50 KB.',
+            badge: 'For Exam Forms'
+          })}
+
+          ${renderToolCard({
+            route: '/invoice-maker',
+            icon: `<path d="M6 2h12v20l-2-1.5L14 22l-2-1.5L10 22l-2-1.5L6 22Z"></path><line x1="9" y1="7" x2="15" y2="7"></line><line x1="9" y1="11" x2="15" y2="11"></line><line x1="9" y1="15" x2="13" y2="15"></line>`,
+            title: 'Invoice Maker',
+            desc: 'Create shop and business invoices with GST and auto totals. Download a clean PDF.',
+            badge: 'GST Bill PDF'
+          })}
+
+          ${renderToolCard({
+            route: '/emi-calculator',
+            icon: `<rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="11" x2="8.01" y2="11"></line><line x1="12" y1="11" x2="12.01" y2="11"></line><line x1="16" y1="11" x2="16.01" y2="11"></line><line x1="8" y1="15" x2="8.01" y2="15"></line><line x1="12" y1="15" x2="12.01" y2="15"></line><line x1="16" y1="15" x2="16.01" y2="15"></line>`,
+            title: 'EMI Calculator',
+            desc: 'Calculate monthly EMI, total interest and year-wise repayment for any loan.',
+            badge: 'Loan Planner'
           })}
         </div>
       </div>

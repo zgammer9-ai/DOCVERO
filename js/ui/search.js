@@ -83,6 +83,54 @@ export const TOOLS_INDEX = [
     category: 'Image Tools',
     tags: ['white background', 'photo background white', 'background changer', 'signature background', 'background safed', 'remove yellow tint'],
     route: '/white-background'
+  },
+  {
+    id: 'qr-code-maker',
+    title: 'QR Code Maker',
+    desc: 'Create QR codes for links, WhatsApp chat, UPI payments and WiFi. Download print-ready PNG.',
+    category: 'Everyday Tools',
+    tags: ['qr code', 'qr maker', 'upi qr', 'whatsapp qr', 'wifi qr', 'qr code banao', 'payment qr'],
+    route: '/qr-code-maker'
+  },
+  {
+    id: 'image-to-text',
+    title: 'Image to Text (OCR)',
+    desc: 'Extract text from photos and scans in English and Hindi. Copy or download as a text file.',
+    category: 'Image Tools',
+    tags: ['ocr', 'image to text', 'photo se text', 'extract text', 'text nikalo', 'scan to text', 'hindi ocr'],
+    route: '/image-to-text'
+  },
+  {
+    id: 'sign-pdf',
+    title: 'Sign PDF',
+    desc: 'Add your signature to a PDF — upload an image or draw it, place it and download.',
+    category: 'PDF Tools',
+    tags: ['sign pdf', 'signature pdf', 'pdf par sign', 'add signature', 'e sign'],
+    route: '/sign-pdf'
+  },
+  {
+    id: 'photo-name-date',
+    title: 'Photo Name & Date',
+    desc: 'Add name and date below your photo in exam-form style. Download under 50 KB.',
+    category: 'For Forms & Applications',
+    tags: ['photo name date', 'name date photo', 'photo par naam', 'form photo', 'ssc photo name'],
+    route: '/photo-name-date'
+  },
+  {
+    id: 'invoice-maker',
+    title: 'Invoice Maker',
+    desc: 'Create shop and business invoices with GST and auto totals. Download a clean PDF.',
+    category: 'Everyday Tools',
+    tags: ['invoice', 'bill maker', 'gst bill', 'dukaan bill', 'invoice pdf', 'bill banao'],
+    route: '/invoice-maker'
+  },
+  {
+    id: 'emi-calculator',
+    title: 'EMI Calculator',
+    desc: 'Calculate monthly EMI, total interest and year-wise repayment for any loan.',
+    category: 'Everyday Tools',
+    tags: ['emi', 'loan calculator', 'home loan', 'car loan', 'kist', 'interest calculator'],
+    route: '/emi-calculator'
   }
 ];
 

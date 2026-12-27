@@ -1006,7 +1006,7 @@
 
 @media (min-width: 768px) {
   .footer-top {
-    grid-template-columns: 2fr 1fr 1fr 1fr;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr;
   }
 }
 
@@ -1074,4 +1074,10 @@
   border-radius: var(--radius-pill);
   font-size: var(--text-xs);
   font-weight: 500;
+}
+
+@media (min-width: 1024px) {
+  .tools-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
