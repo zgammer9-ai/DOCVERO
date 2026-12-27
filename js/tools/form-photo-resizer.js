@@ -181,10 +181,10 @@ export function initFormPhotoResizer(containerEl, initialPreset = 'passport') {
 
           <!-- Signature Clean paper filter toggle -->
           <div class="form-group">
-            <label class="form-label">Paper Cleanliness Filter</label>
+            <label class="form-label">White Background</label>
             <label style="display: flex; align-items: center; gap: var(--space-2); cursor: pointer; font-size: var(--text-sm); font-weight: 500; margin-top: 6px;">
               <input type="checkbox" id="check-contrast" ${enhanceContrast ? 'checked' : ''} style="width: 16px; height: 16px; accent-color: var(--accent);" />
-              <span>Whiten Paper & Darken Ink (Removes shadows & yellow tint)</span>
+              <span>Make background white (removes shadows & yellow tint)</span>
             </label>
           </div>
 
@@ -374,9 +374,14 @@ export function initFormPhotoResizer(containerEl, initialPreset = 'passport') {
       ctx.drawImage(originalImg, -drawW / 2, -drawH / 2, drawW, drawH);
       ctx.restore();
 
-      // Apply Paper Whiten & Ink Darken filter if selected
+      // White background pass if selected: strong for signatures,
+      // gentler for passport/visa photos so the subject stays natural
       if (enhanceContrast) {
-        applySignatureContrast(ctx, canvas.width, canvas.height);
+        if (cfg.isSignature) {
+          applySignatureContrast(ctx, canvas.width, canvas.height);
+        } else {
+          applyWhiteBackground(ctx, canvas.width, canvas.height);
+        }
       }
 
       resDimensions.textContent = `${cfg.width} × ${cfg.height} px`;
@@ -432,6 +437,32 @@ export function initFormPhotoResizer(containerEl, initialPreset = 'passport') {
         data[i] = Math.max(0, r * 0.7);
         data[i + 1] = Math.max(0, g * 0.7);
         data[i + 2] = Math.max(0, b * 0.7);
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+  }
+
+  // Gentle white-background pass for photos: light pixels (background,
+  // shadows, yellow tint) are pushed smoothly toward pure white while
+  // darker subject pixels are left mostly unchanged.
+  function applyWhiteBackground(ctx, width, height) {
+    const imgData = ctx.getImageData(0, 0, width, height);
+    const data = imgData.data;
+    const threshold = 180;
+
+    for (let i = 0; i < data.length; i += 4) {
+      const r = data[i];
+      const g = data[i + 1];
+      const b = data[i + 2];
+      const minChannel = Math.min(r, g, b);
+
+      if (minChannel > threshold) {
+        // 0 at the threshold, 1 at pure white: ease in so edges stay soft
+        const t = (minChannel - threshold) / (255 - threshold);
+        const strength = t * t * 0.95;
+        data[i] = r + (255 - r) * strength;
+        data[i + 1] = g + (255 - g) * strength;
+        data[i + 2] = b + (255 - b) * strength;
       }
     }
     ctx.putImageData(imgData, 0, 0);

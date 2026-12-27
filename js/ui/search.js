@@ -67,6 +67,14 @@ export const TOOLS_INDEX = [
     category: 'For Forms & Applications',
     tags: ['passport photo', 'signature', 'signature resize', 'upsc', 'ssc', 'jee', 'neet', '20 kb', '50 kb', '3.5 x 4.5', '140x60', 'exam form', 'govt form'],
     route: '/form-resizer'
+  },
+  {
+    id: 'pdf-compressor',
+    title: 'PDF Compressor',
+    desc: 'Reduce PDF file size to under 100 KB, 200 KB or 500 KB for exam and job form uploads.',
+    category: 'PDF Tools',
+    tags: ['compress pdf', 'reduce pdf size', 'pdf size', '100 kb', '200 kb', '500 kb', 'shrink pdf', 'ssc', 'upsc', 'certificate'],
+    route: '/pdf-compress'
   }
 ];
 
