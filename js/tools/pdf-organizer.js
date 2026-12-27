@@ -10,6 +10,8 @@
 
 import { formatBytes, createDropzone } from '../ui/dropzone.js';
 import { Toast } from '../ui/toast.js';
+import { loadPdfLib, loadPdfJs } from '../ui/lazy-vendor.js';
+import { trackToolDownload } from '../ui/analytics.js';
 
 export function initPdfOrganizer(containerEl) {
   let originalFile = null;
@@ -56,6 +58,7 @@ export function initPdfOrganizer(containerEl) {
     createDropzone({
       containerEl: dropzoneArea,
       accept: 'application/pdf',
+      maxSizeBytes: 50 * 1024 * 1024,
       title: 'Drop your PDF here to organize pages',
       subtitle: 'Rotate, extract, or delete pages with live preview',
       formatPills: ['Rotate 90°', 'Extract Pages', 'Delete Pages'],
@@ -73,15 +76,10 @@ export function initPdfOrganizer(containerEl) {
 
     originalFile = file;
 
-    if (typeof window.pdfjsLib === 'undefined' || typeof window.PDFLib === 'undefined') {
-      Toast.error('PDF engine is initializing. Please try in a moment.');
-      return;
-    }
-
-    window.pdfjsLib.GlobalWorkerOptions.workerSrc = './js/vendor/pdf.worker.min.js';
     Toast.info('Loading PDF pages...');
 
     try {
+      await loadPdfJs();
       const arrayBuffer = await file.arrayBuffer();
       const loadingTask = window.pdfjsLib.getDocument({ data: arrayBuffer });
       pdfDoc = await loadingTask.promise;
@@ -310,7 +308,7 @@ export function initPdfOrganizer(containerEl) {
       btnSavePdf.textContent = 'Saving PDF...';
 
       try {
-        const { PDFDocument, degrees } = window.PDFLib;
+        const { PDFDocument, degrees } = await loadPdfLib();
         const arrayBuffer = await originalFile.arrayBuffer();
         const srcDoc = await PDFDocument.load(arrayBuffer, { ignoreEncryption: true });
         const newDoc = await PDFDocument.create();
@@ -340,6 +338,7 @@ export function initPdfOrganizer(containerEl) {
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
 
+        trackToolDownload('pdf-organizer');
         Toast.success('Organized PDF downloaded successfully.');
       } catch (err) {
         console.error(err);

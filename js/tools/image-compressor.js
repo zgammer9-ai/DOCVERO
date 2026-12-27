@@ -9,6 +9,7 @@
 
 import { formatBytes, createDropzone } from '../ui/dropzone.js';
 import { Toast } from '../ui/toast.js';
+import { trackToolDownload } from '../ui/analytics.js';
 
 export function initImageCompressor(containerEl) {
   let originalFile = null;
@@ -56,8 +57,9 @@ export function initImageCompressor(containerEl) {
     createDropzone({
       containerEl: dropzoneArea,
       accept: 'image/jpeg,image/png,image/webp,image/avif',
+      maxSizeBytes: 25 * 1024 * 1024,
       title: 'Drop your photo or document image here',
-      subtitle: 'Supports JPG, PNG, WebP up to 50 MB',
+      subtitle: 'Supports JPG, PNG, WebP up to 25 MB',
       formatPills: ['JPG', 'PNG', 'WEBP'],
       onFilesSelected: (file) => {
         handleFileSelected(file);
@@ -286,6 +288,7 @@ export function initImageCompressor(containerEl) {
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+      trackToolDownload('image-compressor');
       Toast.success('Image downloaded successfully.');
     });
   }

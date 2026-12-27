@@ -8,6 +8,7 @@
 
 import { formatBytes, createDropzone } from '../ui/dropzone.js';
 import { Toast } from '../ui/toast.js';
+import { trackToolDownload } from '../ui/analytics.js';
 
 const TESSERACT_CDN_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
 
@@ -124,6 +125,7 @@ export function initImageToText(containerEl) {
     createDropzone({
       containerEl: containerEl.querySelector('#dropzone-area'),
       accept: 'image/*',
+      maxSizeBytes: 15 * 1024 * 1024,
       title: 'Drop your image here',
       subtitle: 'Photo, screenshot or scanned document',
       formatPills: ['English OCR', 'Hindi OCR', 'Zero Uploads'],
@@ -404,6 +406,7 @@ export function initImageToText(containerEl) {
     a.click();
     document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+    trackToolDownload('image-to-text');
     Toast.success('Text file downloaded!');
   }
 }

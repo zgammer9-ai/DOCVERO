@@ -6,6 +6,7 @@
 
 import { formatBytes, createDropzone } from '../ui/dropzone.js';
 import { Toast } from '../ui/toast.js';
+import { trackToolDownload } from '../ui/analytics.js';
 
 export function initWhiteBackground(containerEl) {
   let originalFile = null;
@@ -64,6 +65,7 @@ export function initWhiteBackground(containerEl) {
     createDropzone({
       containerEl: containerEl.querySelector('#dropzone-area'),
       accept: 'image/*',
+      maxSizeBytes: 25 * 1024 * 1024,
       title: 'Drop your photo here',
       subtitle: 'Form photo, signature or document',
       formatPills: ['White Background', 'Clean Signature Scans', 'Zero Uploads'],
@@ -204,6 +206,7 @@ export function initWhiteBackground(containerEl) {
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+      trackToolDownload('white-background');
       Toast.success('White background photo downloaded!');
     });
 

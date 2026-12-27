@@ -9,6 +9,8 @@
 
 import { formatBytes, createDropzone } from '../ui/dropzone.js';
 import { Toast } from '../ui/toast.js';
+import { loadPdfJs, loadJSZip } from '../ui/lazy-vendor.js';
+import { trackToolDownload } from '../ui/analytics.js';
 
 export function initPdfToJpg(containerEl) {
   let currentFile = null;
@@ -55,8 +57,9 @@ export function initPdfToJpg(containerEl) {
     createDropzone({
       containerEl: dropzoneArea,
       accept: 'application/pdf',
+      maxSizeBytes: 50 * 1024 * 1024,
       title: 'Drop your PDF document here',
-      subtitle: 'Supports PDFs of any page count up to 100 MB',
+      subtitle: 'Supports PDFs of any page count up to 50 MB',
       formatPills: ['PDF to JPG', 'PDF to PNG', 'Batch ZIP Download'],
       onFilesSelected: (file) => {
         handlePdfSelected(file);
@@ -72,17 +75,10 @@ export function initPdfToJpg(containerEl) {
 
     currentFile = file;
 
-    if (typeof window.pdfjsLib === 'undefined') {
-      Toast.error('PDF rendering engine is loading. Please wait a moment.');
-      return;
-    }
-
-    // Set worker path
-    window.pdfjsLib.GlobalWorkerOptions.workerSrc = './js/vendor/pdf.worker.min.js';
-
     Toast.info('Reading PDF document...');
 
     try {
+      await loadPdfJs();
       const arrayBuffer = await file.arrayBuffer();
       const loadingTask = window.pdfjsLib.getDocument({ data: arrayBuffer });
       pdfDoc = await loadingTask.promise;
@@ -267,17 +263,14 @@ export function initPdfToJpg(containerEl) {
     }
 
     async function downloadAllZip() {
-      if (typeof window.JSZip === 'undefined') {
-        Toast.error('ZIP packaging utility not loaded.');
-        return;
-      }
 
       if (renderedPages.length === 0) {
         Toast.error('Please convert pages before downloading.');
         return;
       }
 
-      const zip = new window.JSZip();
+      const JSZip = await loadJSZip();
+      const zip = new JSZip();
       renderedPages.forEach(item => {
         zip.file(item.filename, item.blob);
       });
@@ -291,6 +284,7 @@ export function initPdfToJpg(containerEl) {
   }
 
   function downloadBlob(blob, filename) {
+    trackToolDownload('pdf-to-jpg');
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;

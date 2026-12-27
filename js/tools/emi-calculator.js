@@ -9,6 +9,7 @@
  */
 
 import { Toast } from '../ui/toast.js';
+import { trackToolUse } from '../ui/analytics.js';
 
 const inrFormatter = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -31,6 +32,12 @@ export function initEmiCalculator(containerEl) {
   let annualRate = 10; // percent per year
   let tenureMonths = 60;
   let tenureUnit = 'years'; // years | months
+  let usageTracked = false;
+  function trackUsageOnce() {
+    if (usageTracked) return;
+    usageTracked = true;
+    trackToolUse('emi-calculator');
+  }
 
   const LIMITS = {
     amount: { min: 10000, max: 10000000 },
@@ -317,6 +324,7 @@ export function initEmiCalculator(containerEl) {
   // without rewriting the field; on blur/change, normalise the field.
   function bindPair(input, slider, limits, get, set) {
     slider.addEventListener('input', () => {
+      trackUsageOnce();
       set(clamp(parseFloat(slider.value), limits.min, limits.max));
       input.value = String(get());
       render();
@@ -350,6 +358,7 @@ export function initEmiCalculator(containerEl) {
 
   // Tenure needs unit conversion, so it is bound separately.
   tenureSlider.addEventListener('input', () => {
+    trackUsageOnce();
     const display = parseFloat(tenureSlider.value);
     tenureMonths = clamp(Math.round(tenureUnit === 'years' ? display * 12 : display),
       LIMITS.months.min, LIMITS.months.max);

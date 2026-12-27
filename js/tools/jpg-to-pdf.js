@@ -10,6 +10,8 @@
 
 import { formatBytes, createDropzone } from '../ui/dropzone.js';
 import { Toast } from '../ui/toast.js';
+import { loadPdfLib } from '../ui/lazy-vendor.js';
+import { trackToolDownload } from '../ui/analytics.js';
 
 export function initJpgToPdf(containerEl) {
   let imageFiles = []; // Array of { id, file, dataUrl, width, height }
@@ -54,6 +56,7 @@ export function initJpgToPdf(containerEl) {
     createDropzone({
       containerEl: dropzoneArea,
       accept: 'image/jpeg,image/png,image/webp',
+      maxSizeBytes: 25 * 1024 * 1024,
       multiple: true,
       title: 'Drop photos or certificates here',
       subtitle: 'Upload single or multiple images (JPG, PNG, WebP)',
@@ -68,6 +71,10 @@ export function initJpgToPdf(containerEl) {
     Toast.info('Reading images...');
     for (const file of files) {
       if (!file.type.startsWith('image/')) continue;
+      if (file.size > 25 * 1024 * 1024) {
+        Toast.error(`"${file.name}" is too large (${formatBytes(file.size)}). Maximum allowed size is 25 MB. Please choose a smaller file.`);
+        continue;
+      }
       const dataUrl = await readFileDataUrl(file);
       const dims = await getImageDimensions(dataUrl);
       imageFiles.push({
@@ -258,10 +265,6 @@ export function initJpgToPdf(containerEl) {
 
     btnGeneratePdf.addEventListener('click', async () => {
       if (imageFiles.length === 0) return;
-      if (typeof window.PDFLib === 'undefined') {
-        Toast.error('PDF generation library is loading. Please wait 1 second.');
-        return;
-      }
 
       btnGeneratePdf.disabled = true;
       btnGeneratePdf.textContent = 'Generating PDF...';
@@ -275,7 +278,7 @@ export function initJpgToPdf(containerEl) {
 
         const marginPt = marginChoice === 'none' ? 0 : marginChoice === 'normal' ? 36 : 15;
 
-        const { PDFDocument } = window.PDFLib;
+        const { PDFDocument } = await loadPdfLib();
         const pdfDoc = await PDFDocument.create();
 
         for (const item of imageFiles) {
@@ -345,6 +348,7 @@ export function initJpgToPdf(containerEl) {
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
 
+        trackToolDownload('jpg-to-pdf');
         Toast.success('PDF created and downloaded successfully!');
       } catch (err) {
         console.error(err);

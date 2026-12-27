@@ -7,6 +7,8 @@
 
 import { formatBytes, createDropzone } from '../ui/dropzone.js';
 import { Toast } from '../ui/toast.js';
+import { loadPdfLib, loadPdfJs } from '../ui/lazy-vendor.js';
+import { trackToolDownload } from '../ui/analytics.js';
 
 export function initPdfCompressor(containerEl) {
   let currentFile = null;
@@ -63,6 +65,7 @@ export function initPdfCompressor(containerEl) {
     createDropzone({
       containerEl: containerEl.querySelector('#dropzone-area'),
       accept: 'application/pdf',
+      maxSizeBytes: 50 * 1024 * 1024,
       title: 'Drop your PDF document here',
       subtitle: 'Compress to under 100 KB, 200 KB or 500 KB for form uploads',
       formatPills: ['Under 100 KB', 'Under 200 KB', 'Under 500 KB', 'Zero Uploads'],
@@ -75,16 +78,11 @@ export function initPdfCompressor(containerEl) {
       Toast.error('Please upload a valid PDF document.');
       return;
     }
-    if (typeof window.pdfjsLib === 'undefined' || typeof window.PDFLib === 'undefined') {
-      Toast.error('PDF engine is loading. Please wait a moment and try again.');
-      return;
-    }
-
     currentFile = file;
-    window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/js/vendor/pdf.worker.min.js';
     Toast.info('Reading PDF document...');
 
     try {
+      await loadPdfJs();
       const arrayBuffer = await file.arrayBuffer();
       pdfDoc = await window.pdfjsLib.getDocument({ data: arrayBuffer }).promise;
       resultBlob = null;
@@ -224,6 +222,7 @@ export function initPdfCompressor(containerEl) {
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+      trackToolDownload('pdf-compressor');
       Toast.success('Compressed PDF downloaded. Ready for portal upload!');
     });
 
@@ -286,7 +285,7 @@ export function initPdfCompressor(containerEl) {
   }
 
   async function buildPdf(pages, scaleFactor, quality) {
-    const { PDFDocument } = window.PDFLib;
+    const { PDFDocument } = await loadPdfLib();
     const outDoc = await PDFDocument.create();
 
     for (const { canvas, widthPt, heightPt } of pages) {

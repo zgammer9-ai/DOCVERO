@@ -12,6 +12,7 @@
 
 import { formatBytes, createDropzone } from '../ui/dropzone.js';
 import { Toast } from '../ui/toast.js';
+import { trackToolDownload } from '../ui/analytics.js';
 
 export function initFormPhotoResizer(containerEl, initialPreset = 'passport') {
   let originalFile = null;
@@ -71,6 +72,7 @@ export function initFormPhotoResizer(containerEl, initialPreset = 'passport') {
     createDropzone({
       containerEl: dropzoneArea,
       accept: 'image/jpeg,image/png,image/webp',
+      maxSizeBytes: 25 * 1024 * 1024,
       title: 'Drop your photo or signature scan here',
       subtitle: 'Supports camera photos and document scans',
       formatPills: ['Passport Photo (3.5×4.5cm)', 'Signature (<20 KB)', 'US Visa (2×2 in)'],
@@ -410,6 +412,7 @@ export function initFormPhotoResizer(containerEl, initialPreset = 'passport') {
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+      trackToolDownload('form-photo-resizer');
       Toast.success('Form image downloaded. Ready for portal upload!');
     });
 

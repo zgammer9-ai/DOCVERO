@@ -10,6 +10,8 @@
 
 import { formatBytes, createDropzone } from '../ui/dropzone.js';
 import { Toast } from '../ui/toast.js';
+import { loadPdfLib } from '../ui/lazy-vendor.js';
+import { trackToolDownload } from '../ui/analytics.js';
 
 export function initPdfMerge(containerEl) {
   let pdfFiles = []; // Array of { id, file, numPages, bytes }
@@ -54,6 +56,7 @@ export function initPdfMerge(containerEl) {
     createDropzone({
       containerEl: dropzoneArea,
       accept: 'application/pdf',
+      maxSizeBytes: 50 * 1024 * 1024,
       multiple: true,
       title: 'Drop your PDF files here to merge',
       subtitle: 'Upload 2 or more PDF documents',
@@ -65,14 +68,22 @@ export function initPdfMerge(containerEl) {
   }
 
   async function handleIncomingPdfs(files) {
-    if (typeof window.PDFLib === 'undefined') {
-      Toast.error('PDF engine is loading. Please wait 1 second.');
+    files = files.filter(file => {
+      if (file.size > 50 * 1024 * 1024) {
+        Toast.error(`"${file.name}" is too large (${formatBytes(file.size)}). Maximum allowed size is 50 MB. Please choose a smaller file.`);
+        return false;
+      }
+      return true;
+    });
+    if (files.length === 0) return;
+    Toast.info('Reading PDF files...');
+    let PDFDocument;
+    try {
+      ({ PDFDocument } = await loadPdfLib());
+    } catch (err) {
+      Toast.error(err.message);
       return;
     }
-
-    Toast.info('Reading PDF files...');
-
-    const { PDFDocument } = window.PDFLib;
 
     for (const file of files) {
       if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) continue;
@@ -252,7 +263,7 @@ export function initPdfMerge(containerEl) {
         let mergedName = containerEl.querySelector('#input-merged-name').value.trim() || 'docvero-merged.pdf';
         if (!mergedName.toLowerCase().endsWith('.pdf')) mergedName += '.pdf';
 
-        const { PDFDocument } = window.PDFLib;
+        const { PDFDocument } = await loadPdfLib();
         const mergedPdf = await PDFDocument.create();
 
         for (const item of pdfFiles) {
@@ -273,6 +284,7 @@ export function initPdfMerge(containerEl) {
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
 
+        trackToolDownload('pdf-merge');
         Toast.success('PDFs merged and downloaded successfully!');
       } catch (err) {
         console.error(err);

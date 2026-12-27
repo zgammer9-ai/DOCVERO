@@ -6,6 +6,8 @@
 
 import { formatBytes, createDropzone } from '../ui/dropzone.js';
 import { Toast } from '../ui/toast.js';
+import { loadJSZip } from '../ui/lazy-vendor.js';
+import { trackToolDownload } from '../ui/analytics.js';
 
 export function initImageConverter(containerEl) {
   let fileList = [];
@@ -51,6 +53,7 @@ export function initImageConverter(containerEl) {
     createDropzone({
       containerEl: dropzoneArea,
       accept: 'image/jpeg,image/png,image/webp,image/avif',
+      maxSizeBytes: 25 * 1024 * 1024,
       multiple: true,
       title: 'Drop images here to convert format',
       subtitle: 'Upload single or multiple JPG, PNG, WebP files',
@@ -228,12 +231,14 @@ export function initImageConverter(containerEl) {
     });
 
     async function downloadZip() {
-      if (typeof window.JSZip === 'undefined') {
-        Toast.error('ZIP packaging utility not loaded.');
+      let JSZip;
+      try {
+        JSZip = await loadJSZip();
+      } catch (err) {
+        Toast.error(err.message);
         return;
       }
-
-      const zip = new window.JSZip();
+      const zip = new JSZip();
       convertedBlobs.forEach(item => {
         zip.file(item.name, item.blob);
       });
@@ -276,6 +281,7 @@ export function initImageConverter(containerEl) {
   }
 
   function downloadBlob(blob, filename) {
+    trackToolDownload('image-converter');
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;

@@ -13,6 +13,7 @@
  */
 
 import { Toast } from '../ui/toast.js';
+import { trackToolDownload } from '../ui/analytics.js';
 
 let qrLibPromise = null;
 
@@ -103,8 +104,8 @@ export function initQrCodeMaker(containerEl) {
           <div data-panel="whatsapp" hidden>
             <div class="form-group" style="margin-bottom: var(--space-4);">
               <label class="form-label" for="qr-wa-phone">WhatsApp Number</label>
-              <input type="tel" id="qr-wa-phone" class="input-text" inputmode="tel" autocomplete="tel" placeholder="919876543210" />
-              <p class="form-hint">Include the country code, digits only — for India, start with 91 (example: 919876543210). No +, spaces or dashes needed.</p>
+              <input type="tel" id="qr-wa-phone" class="input-text" inputmode="tel" autocomplete="tel" placeholder="9876543210" />
+              <p class="form-hint" id="qr-wa-hint">Enter your 10-digit mobile number — India country code 91 is added automatically. Spaces and + are removed.</p>
             </div>
             <div class="form-group">
               <label class="form-label" for="qr-wa-message">Pre-filled Message <span class="form-hint">Optional</span></label>
@@ -237,10 +238,23 @@ export function initQrCodeMaker(containerEl) {
 
     if (activeType === 'whatsapp') {
       const rawPhone = $('#qr-wa-phone').value.trim();
-      if (!rawPhone) return { empty: true };
-      const digits = rawPhone.replace(/\D/g, '');
+      const hintEl = $('#qr-wa-hint');
+      if (!rawPhone) {
+        if (hintEl) hintEl.textContent = 'Enter your 10-digit mobile number — India country code 91 is added automatically. Spaces and + are removed.';
+        return { empty: true };
+      }
+      // Strip spaces, +, dashes etc.; a bare 10-digit Indian mobile
+      // number gets the 91 country code automatically.
+      let digits = rawPhone.replace(/\D/g, '');
+      if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+      if (digits.length === 10) digits = '91' + digits;
+      if (hintEl) {
+        hintEl.textContent = digits.length >= 7 && digits.length <= 15
+          ? 'QR code will open WhatsApp chat with: +' + digits
+          : 'Enter your 10-digit mobile number — India country code 91 is added automatically.';
+      }
       if (digits.length < 7 || digits.length > 15) {
-        return { error: 'Enter a valid WhatsApp number with country code (7–15 digits, for example 919876543210).' };
+        return { error: 'Enter a valid WhatsApp number (10-digit mobile number, or full number with country code).' };
       }
       const message = $('#qr-wa-message').value.trim();
       return { value: 'https://wa.me/' + digits + (message ? '?text=' + encodeURIComponent(message) : '') };

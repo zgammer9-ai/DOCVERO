@@ -21,7 +21,7 @@ export function createDropzone({
   title = 'Drop your file here',
   subtitle = 'or choose from your device',
   formatPills = [],
-  maxSizeBytes = 100 * 1024 * 1024, // 100 MB client-side safe default
+  maxSizeBytes = 25 * 1024 * 1024, // default limit; tools pass their own
   onFilesSelected
 }) {
   const inputId = 'file-input-' + Math.random().toString(36).substring(2, 9);
@@ -59,7 +59,7 @@ export function createDropzone({
     const validFiles = [];
     for (const file of fileList) {
       if (file.size > maxSizeBytes) {
-        Toast.error(`"${file.name}" is larger than ${formatBytes(maxSizeBytes)}. Please choose a smaller file.`);
+        Toast.error(`"${file.name}" is too large (${formatBytes(file.size)}). Maximum allowed size is ${formatBytes(maxSizeBytes)}. Please choose a smaller file.`);
         continue;
       }
       validFiles.push(file);

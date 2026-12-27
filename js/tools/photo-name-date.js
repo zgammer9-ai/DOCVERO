@@ -7,6 +7,7 @@
 
 import { formatBytes, createDropzone } from '../ui/dropzone.js';
 import { Toast } from '../ui/toast.js';
+import { trackToolDownload } from '../ui/analytics.js';
 
 function escapeHtml(value) {
   return String(value)
@@ -95,6 +96,7 @@ export function initPhotoNameDate(containerEl) {
     createDropzone({
       containerEl: containerEl.querySelector('#dropzone-area'),
       accept: 'image/*',
+      maxSizeBytes: 25 * 1024 * 1024,
       title: 'Drop your photo here',
       subtitle: 'Passport or form photo',
       formatPills: ['Name & Date Strip', 'Under 50 KB Option', 'Zero Uploads'],
@@ -399,6 +401,7 @@ export function initPhotoNameDate(containerEl) {
     a.click();
     document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+    trackToolDownload('photo-name-date');
     Toast.success('Photo with name & date downloaded!');
   }
 

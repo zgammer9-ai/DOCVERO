@@ -7,6 +7,8 @@
 
 import { formatBytes, createDropzone } from '../ui/dropzone.js';
 import { Toast } from '../ui/toast.js';
+import { loadPdfLib, loadPdfJs } from '../ui/lazy-vendor.js';
+import { trackToolDownload } from '../ui/analytics.js';
 
 function escapeHtml(value) {
   return String(value == null ? '' : value)
@@ -86,7 +88,7 @@ export function initSignPdf(containerEl) {
             <span id="sig-upload-name" style="font-size: var(--text-sm); color: var(--text-muted);">No image chosen</span>
           </div>
           <div id="sig-upload-preview" style="margin-top: var(--space-3);"></div>
-          <p style="font-size: var(--text-sm); color: var(--text-muted); margin-top: var(--space-2);">PNG or JPG. A transparent PNG works best — a photo or scan with a white background will show that white box on the page. Tip: clean a signature photo first with our White Background Maker.</p>
+          <p style="font-size: var(--text-sm); color: var(--text-muted); margin-top: var(--space-2);">PNG or JPG. The white paper background is removed automatically, so a photo or scan of your signature will blend into the page without a white box.</p>
         </div>
 
         <div id="sig-draw-panel" style="${sigMode === 'draw' ? '' : 'display: none;'}">
@@ -159,8 +161,8 @@ export function initSignPdf(containerEl) {
             <div class="faq-a">Upload the PDF, upload a photo of your signature or draw it in the box, choose the page and position, then download the signed PDF. No sign-up and no watermark.</div>
           </div>
           <div class="faq-item">
-            <div class="faq-q">Why does my uploaded signature show a white box?</div>
-            <div class="faq-a">Photos and scans have a white paper background, which is placed on the page as-is. A transparent PNG avoids the box, or draw your signature here — drawn signatures have a transparent background.</div>
+            <div class="faq-q">Will my uploaded signature show a white box?</div>
+            <div class="faq-a">No. The white paper background is removed automatically when you upload a signature photo or scan, so only the ink is placed on the page.</div>
           </div>
           <div class="faq-item">
             <div class="faq-q">Is this a legal digital signature?</div>
@@ -183,6 +185,7 @@ export function initSignPdf(containerEl) {
     createDropzone({
       containerEl: containerEl.querySelector('#pdf-dropzone-area'),
       accept: 'application/pdf',
+      maxSizeBytes: 50 * 1024 * 1024,
       title: 'Drop your PDF document here',
       subtitle: 'The document you want to sign',
       formatPills: ['Sign Any Page', 'Draw or Upload', 'Zero Uploads'],
@@ -257,15 +260,10 @@ export function initSignPdf(containerEl) {
       Toast.error('Please upload a valid PDF document.');
       return;
     }
-    if (typeof window.pdfjsLib === 'undefined' || typeof window.PDFLib === 'undefined') {
-      Toast.error('PDF engine is loading. Please wait a moment and try again.');
-      return;
-    }
-
-    window.pdfjsLib.GlobalWorkerOptions.workerSrc = '/js/vendor/pdf.worker.min.js';
     Toast.info('Reading PDF document...');
 
     try {
+      await loadPdfJs();
       const buffer = await file.arrayBuffer();
       pdfBytes = new Uint8Array(buffer);
       // pdf.js may detach the buffer it is given, so hand it a copy.
@@ -341,7 +339,42 @@ export function initSignPdf(containerEl) {
     select.disabled = false;
   }
 
+  // Make near-white paper pixels transparent so an uploaded signature
+  // photo/scan blends into the PDF page without a white box. Dark ink
+  // pixels stay fully opaque; light grey edge pixels fade smoothly.
+  function removeWhiteBackground(img) {
+    const maxW = 1600;
+    const scale = Math.min(1, maxW / Math.max(1, img.naturalWidth));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    try {
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const data = imageData.data;
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i + 3] === 0) continue;
+        const minChannel = Math.min(data[i], data[i + 1], data[i + 2]);
+        if (minChannel >= 242) {
+          data[i + 3] = 0;
+        } else if (minChannel > 195) {
+          // Smooth fade for anti-aliased ink edges / paper shadows.
+          data[i + 3] = Math.round(data[i + 3] * (242 - minChannel) / 47);
+        }
+      }
+      ctx.putImageData(imageData, 0, 0);
+    } catch (err) {
+      console.error(err);
+    }
+    return canvas.toDataURL('image/png');
+  }
+
   function handleSignatureFile(file) {
+    if (file.size > 25 * 1024 * 1024) {
+      Toast.error(`"${file.name}" is too large (${formatBytes(file.size)}). Maximum allowed size is 25 MB. Please choose a smaller file.`);
+      return;
+    }
     if (!/image\/(png|jpeg)/.test(file.type) && !/\.(png|jpe?g)$/i.test(file.name)) {
       Toast.error('Please choose a PNG or JPG signature image.');
       return;
@@ -351,7 +384,7 @@ export function initSignPdf(containerEl) {
       const img = new Image();
       img.onload = () => {
         signature = {
-          dataUrl: e.target.result,
+          dataUrl: removeWhiteBackground(img),
           aspect: img.naturalWidth / Math.max(1, img.naturalHeight),
           source: 'upload'
         };
@@ -359,7 +392,7 @@ export function initSignPdf(containerEl) {
         containerEl.querySelector('#sig-upload-preview').innerHTML =
           `<img src="${signature.dataUrl}" alt="Your signature" style="max-width: 260px; max-height: 110px; border: 1px solid var(--border); border-radius: var(--radius-md, 8px); background: #fff; padding: 6px;" />`;
         updateSignatureUi();
-        Toast.success('Signature image added.');
+        Toast.success('Signature added — white background removed automatically.');
       };
       img.onerror = () => Toast.error('Failed to read the signature image.');
       img.src = e.target.result;
@@ -564,15 +597,10 @@ export function initSignPdf(containerEl) {
       Toast.error('Please add your signature first (Step 2) — upload an image or draw one.');
       return;
     }
-    if (typeof window.PDFLib === 'undefined') {
-      Toast.error('PDF engine is loading. Please wait a moment and try again.');
-      return;
-    }
-
     const btn = containerEl.querySelector('#btn-download');
     btn.disabled = true;
     try {
-      const { PDFDocument } = window.PDFLib;
+      const { PDFDocument } = await loadPdfLib();
       const doc = await PDFDocument.load(pdfBytes.slice());
       const pngBytes = await signaturePngBytes();
       const embedded = await doc.embedPng(pngBytes);
@@ -592,6 +620,7 @@ export function initSignPdf(containerEl) {
       a.click();
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
+      trackToolDownload('sign-pdf');
       Toast.success('Signed PDF downloaded.');
     } catch (err) {
       console.error(err);
