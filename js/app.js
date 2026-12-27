@@ -3,19 +3,19 @@
  * Modern, zero-bloat client-side router with SEO updates and tool initialization.
  */
 
-import { setupSearchPalette, TOOLS_INDEX, searchTools } from './ui/search.js';
-import { Toast } from './ui/toast.js';
-import { initTheme } from './ui/theme.js';
+import { setupSearchPalette, TOOLS_INDEX, searchTools } from './ui/search.js?v=4';
+import { Toast } from './ui/toast.js?v=4';
+import { initTheme } from './ui/theme.js?v=4';
 
-import { initImageCompressor } from './tools/image-compressor.js';
-import { initImageResizer } from './tools/image-resizer.js';
-import { initImageConverter } from './tools/image-converter.js';
-import { initJpgToPdf } from './tools/jpg-to-pdf.js';
-import { initPdfToJpg } from './tools/pdf-to-jpg.js';
-import { initPdfMerge } from './tools/pdf-merge.js';
-import { initPdfOrganizer } from './tools/pdf-organizer.js';
-import { initFormPhotoResizer } from './tools/form-photo-resizer.js';
-import { initPdfCompressor } from './tools/pdf-compressor.js';
+import { initImageCompressor } from './tools/image-compressor.js?v=4';
+import { initImageResizer } from './tools/image-resizer.js?v=4';
+import { initImageConverter } from './tools/image-converter.js?v=4';
+import { initJpgToPdf } from './tools/jpg-to-pdf.js?v=4';
+import { initPdfToJpg } from './tools/pdf-to-jpg.js?v=4';
+import { initPdfMerge } from './tools/pdf-merge.js?v=4';
+import { initPdfOrganizer } from './tools/pdf-organizer.js?v=4';
+import { initFormPhotoResizer } from './tools/form-photo-resizer.js?v=4';
+import { initPdfCompressor } from './tools/pdf-compressor.js?v=4';
 
 // Route configuration
 const ROUTES = {
