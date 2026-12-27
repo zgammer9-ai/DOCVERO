@@ -16,7 +16,7 @@ import { initPdfMerge } from './tools/pdf-merge.js?v=4';
 import { initPdfOrganizer } from './tools/pdf-organizer.js?v=4';
 import { initFormPhotoResizer } from './tools/form-photo-resizer.js?v=4';
 import { initPdfCompressor } from './tools/pdf-compressor.js?v=4';
-import { initWhiteBackground } from './tools/white-background.js?v=5';
+import { initWhiteBackground } from './tools/white-background.js?v=6';
 
 // Route configuration
 const ROUTES = {

@@ -254,7 +254,7 @@ export function initWhiteBackground(containerEl) {
     const imgData = ctx.getImageData(0, 0, width, height);
     const data = imgData.data;
     const s = strengthVal / 100;
-    const threshold = 215 - s * 95; // 215 gentle .. 120 strong
+    const threshold = 200 - s * 110; // 200 gentle .. 90 strong
     const push = 0.55 + s * 0.45; // how hard light pixels go to white
     const darken = s > 0.6 ? (s - 0.6) / 0.4 : 0; // ink darkening at high strength
 
@@ -267,7 +267,7 @@ export function initWhiteBackground(containerEl) {
 
       if (minChannel > threshold) {
         const t = (minChannel - threshold) / (255 - threshold);
-        const f = Math.min(1, t * t * push + (s > 0.85 && brightness > 170 ? 1 : 0));
+        const f = Math.min(1, t * 2.4 * push + (s > 0.9 && brightness > 160 ? 1 : 0));
         data[i] = r + (255 - r) * f;
         data[i + 1] = g + (255 - g) * f;
         data[i + 2] = b + (255 - b) * f;
