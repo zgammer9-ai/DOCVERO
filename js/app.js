@@ -144,7 +144,13 @@ const ROUTES = {
   '/ssc-photo-signature-size': { title: 'SSC Photo and Signature Size 2026 — Photo 20-50 KB, Signature 10-20 KB | DOCVERO', static: true },
   '/signature-20kb-kaise-kare': { title: 'Signature 20 KB Kaise Kare — Free Online Signature Resizer | DOCVERO', static: true },
   '/pdf-size-kam-kaise-kare': { title: 'PDF Size Kam Kaise Kare — Compress PDF Under 100 KB Free | DOCVERO', static: true },
-  '/passport-photo-size': { title: 'Passport Photo Size in India — 3.5 x 4.5 cm, Under 50 KB | DOCVERO', static: true }
+  '/passport-photo-size': { title: 'Passport Photo Size in India — 3.5 x 4.5 cm, Under 50 KB | DOCVERO', static: true },
+  '/upsc-photo-signature-size': { title: 'UPSC Photo and Signature Size 2026 — Photo 20-200 KB, Signature 20-100 KB | DOCVERO', static: true },
+  '/jee-main-photo-signature-size': { title: 'JEE Main Photo and Signature Size 2027 — Photo 10-200 KB, Signature 10-100 KB | DOCVERO', static: true },
+  '/neet-photo-signature-size': { title: 'NEET Photo and Signature Size 2026 — Photo 10-200 KB, Signature 10-100 KB | DOCVERO', static: true },
+  '/railway-photo-signature-size': { title: 'Railway (RRB) Photo and Signature Size — Live Photo, Signature 30-49 KB | DOCVERO', static: true },
+  '/photo-20kb-kaise-kare': { title: 'Photo Size 20 KB Kaise Kare — Photo Ko 20 KB Se Kam Karein Free | DOCVERO', static: true },
+  '/photo-50kb-kaise-kare': { title: 'Photo Size 50 KB Kaise Kare — Photo Ko 50 KB Se Kam Karein Free | DOCVERO', static: true }
 };
 
 
